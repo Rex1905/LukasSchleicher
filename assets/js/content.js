@@ -19,8 +19,8 @@ window.CV = {
     name: "Lukas Schleicher",
 
     role: {
-      de: "Management & Technology (M.Sc.) an der TU München. Produkt, Strategie und Datenanalyse.",
-      en: "Management & Technology (M.Sc.) at TU Munich. Product, strategy and data analysis."
+      de: "Management & Technology (M.Sc.) an der TU München. Produkt, Strategie und die Datenarbeit, die Zahlen erst vergleichbar macht.",
+      en: "Management & Technology (M.Sc.) at TU Munich. Product, strategy, and the data work that makes numbers comparable."
     },
 
     availability: {
@@ -74,12 +74,14 @@ window.CV = {
       place: { de: "München", en: "Munich" },
       text:  { de: "", en: "" },
       points: [
-        { de: "Über 100 Early- und Growth-Stage-Unternehmen nach Geschäftsmodell, Traktion und Skalierbarkeit bewertet und entschieden, welche davon vor Investoren präsentieren.",
-          en: "Screened and evaluated 100+ early- and growth-stage companies on business model, traction and scalability, and decided which of them were put in front of investors." },
+        { de: "Über 100 Early- und Growth-Stage-B2B-Startups nach Geschäftsmodell, Traktion und Skalierbarkeit bewertet und entschieden, welche davon vor Investoren präsentieren — täglich priorisieren unter Zeitdruck, mit einer Begründung, die danach zu vertreten ist.",
+          en: "Assessed 100+ early- and growth-stage B2B startups on business model, traction and scalability and decided which of them went in front of investors — daily prioritisation under time pressure, with reasoning that has to hold up afterwards." },
         { de: "Erster Ansprechpartner für Gründer auf 50 Investorenveranstaltungen; partnergetriebene Formate mit über 1.200 Teilnehmern koordiniert.",
           en: "Primary contact for founders across 50 investor events; coordinated partner-led formats with 1,200+ attendees." },
         { de: "C-Level-Speaker an den Veranstaltungstagen betreut, darunter die CEOs von Allianz und KfW.",
-          en: "Supported C-level speakers on event days, including the CEOs of Allianz and KfW." }
+          en: "Supported C-level speakers on event days, including the CEOs of Allianz and KfW." },
+        { de: "Das Screening war dabei die leichtere Hälfte. Gründer beschreiben präzise, was sie gebaut haben, und benennen ungern, was ihnen fehlt. Nützlich wird das Gespräch erst, wenn diese Lücke sichtbar ist.",
+          en: "Screening was the easier half. Founders describe what they have built accurately and name what they are missing badly; the conversation only becomes useful once that gap shows itself." }
       ]
     },
     {
@@ -100,7 +102,9 @@ window.CV = {
         { de: "Wettbewerbsbenchmarks und Ausstattungs-Take-Rate-Analysen über vier Märkte hinweg erstellt und dem Senior Product Management vorgelegt.",
           en: "Built competitive benchmarks and equipment take-rate analyses across four markets and presented them to senior product management." },
         { de: "Die Analysen flossen in Interieur- und Layout-Entscheidungen zur Neuen Klasse ein.",
-          en: "The analyses informed interior and layout decisions for the Neue Klasse." }
+          en: "The analyses informed interior and layout decisions for the Neue Klasse." },
+        { de: "Fünf Monate auf der Industrieseite des Tisches — gegenüber jedem Startup, das in einen Konzern hinein verkaufen will.",
+          en: "Five months on the industrial side of the table, opposite every startup trying to sell into a corporate group." }
       ]
     },
     {
@@ -158,16 +162,16 @@ window.CV = {
       },
       context: { de: "Masterarbeit, TU München", en: "Master’s thesis, TU Munich" },
       text: {
-        de: "Wie wirkt sich ein Patentportfolio darauf aus, wie viel Kapital ein Unternehmen in der Frühphase aufnimmt? Um das zu messen, mussten Patente und Startups erst einmal verlässlich zusammengeführt werden.",
-        en: "How does a patent portfolio affect how much capital a company raises at the early stage? Measuring that first required reliably matching patents to the startups behind them."
+        de: "Wie wirkt sich ein Patentportfolio darauf aus, wie viel Kapital ein Unternehmen in der Frühphase aufnimmt? Die Zuordnung ist dabei der schwierige Teil: Firmennamen in Patentregistern stimmen fast nie mit denen in Finanzierungsdaten überein.",
+        en: "How does a patent portfolio affect how much capital a company raises at the early stage? The attribution is the hard part: company names in patent registers almost never match the ones in funding data."
       },
       contribution: {
-        de: "Die Datenpipeline Ende zu Ende in Python gebaut und heterogene Quellen über mehrere Länder hinweg auf eine vergleichbare Datenbasis gebracht.",
-        en: "Built the data pipeline end to end in Python and brought heterogeneous sources across several countries onto one comparable basis."
+        de: "Die Pipeline Ende zu Ende in Python gebaut. Sechs Monate standen hinter zehntausenden Einzelfallentscheidungen, mit denen heterogene Quellen aus mehreren Ländern auf eine Basis kamen, auf der eine Kennzahl überall dasselbe bedeutet.",
+        en: "Built the pipeline end to end in Python. Six months went into standing behind tens of thousands of judgement calls, bringing heterogeneous sources from several countries onto a basis where one metric means the same thing everywhere."
       },
       outcome: {
-        de: "Europäische Patente werden den haltenden Startups mit rund 98 % Trefferquote zugeordnet. Die Datenqualität trägt jede Aussage der Arbeit.",
-        en: "European patents are attributed to the startups holding them at roughly 98% matching confidence. The data quality carries every claim in the thesis."
+        de: "Rund 98 % Trefferquote bei der Zuordnung europäischer Patente zu den haltenden Startups. Am Ende steht ein Forschungssignal, übersetzt in eine gerankte Liste von Unternehmen.",
+        en: "Roughly 98% matching confidence attributing European patents to the startups holding them. What it produces is a research signal turned into a ranked list of companies."
       },
       tags: [
         "Python",
@@ -189,16 +193,16 @@ window.CV = {
         en: "TUM project course, five-person international team"
       },
       text: {
-        de: "Die Wirtschaftlichkeit der Stromversorgung für eine Gemeinde mit 370 Einwohnern.",
-        en: "The economics of electrifying a community of 370 people."
+        de: "Die Wirtschaftlichkeit der Stromversorgung für eine Gemeinde mit 370 Einwohnern im peruanischen Amazonasgebiet.",
+        en: "The economics of electrifying a 370-person community in the Peruvian Amazon."
       },
       contribution: {
         de: "Den Wirtschaftlichkeits-Workstream verantwortet: Modell gebaut und Versorgungsoptionen nach Kosten, Zuverlässigkeit und Umsetzungsrisiko priorisiert (OnSSET, URBS).",
         en: "Owned the viability workstream: built the model and ranked supply options by cost, reliability and implementation risk (OnSSET, URBS)."
       },
       outcome: {
-        de: "Das solare Mini-Grid hätte einen Batteriespeicher gebraucht, den die Gemeinde nicht finanzieren kann. Empfohlen haben wir ein Hybridsystem — die technisch schwächere Lösung, die tatsächlich gebaut wird.",
-        en: "The solar mini-grid would have needed a battery bank the community cannot afford. We recommended a hybrid system: the technically weaker answer that actually gets built."
+        de: "Das solare Mini-Grid hätte einen Batteriespeicher gebraucht, den die Gemeinde nie hätte finanzieren können. Empfohlen haben wir ein Hybridsystem und die technisch schwächere Lösung bewusst in Kauf genommen, weil sie als einzige gebaut und am Laufen gehalten würde. Zwischen der eleganten Konfiguration und der, die mit einem Budget in Kontakt kommt, entscheidet selten die Technik.",
+        en: "The solar mini-grid would have needed a battery bank the community could never have afforded. We recommended a hybrid and deliberately accepted the technically weaker system, because it was the only one that would be built and stay running. Between the elegant configuration and the one that survives contact with a budget, it is rarely the engineering that decides."
       },
       tags: [
         "OnSSET", "URBS",
@@ -223,8 +227,8 @@ window.CV = {
         en: "How the industry actually runs remanufacturing — and who earns from it."
       },
       contribution: {
-        de: "350 Experteninterviews in ganz Europa geführt, unter anderem bei Kearney, Porsche Consulting und Daimler Truck.",
-        en: "Ran 350 expert interviews across Europe, including Kearney, Porsche Consulting and Daimler Truck."
+        de: "350 Experteninterviews in ganz Europa geführt, unter anderem bei Kearney, Porsche Consulting und Daimler Truck — und aus erster Hand gesehen, wie unterschiedlich dieselbe Frage in Italien, Frankreich und Deutschland beantwortet wird.",
+        en: "Ran 350 expert interviews across Europe, including Kearney, Porsche Consulting and Daimler Truck, and saw first hand how differently the same question gets answered in Italy, France and Germany."
       },
       outcome: {
         de: "Widersprüchliche Einschätzungen zu einer Handlungsempfehlung verdichtet und den Nachhaltigkeitsauftrag auf die kommerzielle Frage umgestellt, wer die Marge abschöpft.",
@@ -257,8 +261,8 @@ window.CV = {
         en: "Built competitive benchmarks and take-rate analyses across four markets and presented them to senior product management."
       },
       outcome: {
-        de: "Die Analysen flossen in Interieur- und Layout-Entscheidungen zur Neuen Klasse ein. Dasselbe Produktmerkmal wurde je nach Markt sehr unterschiedlich angenommen.",
-        en: "The analyses fed interior and layout decisions for the Neue Klasse. The same feature was taken up very differently from market to market."
+        de: "Die Analysen flossen in Interieur- und Layout-Entscheidungen zur Neuen Klasse ein. Die eigentliche Lektion war Verdichtung, nicht Analyse: Die Arbeit zu streichen, auf die ich am stolzesten war, weil sie an der Empfehlung nichts änderte, war schwerer, als sie zu erstellen.",
+        en: "The analyses fed interior and layout decisions for the Neue Klasse. The real lesson was compression rather than analysis: cutting the work I was proudest of because it did not change the recommendation was harder than producing it."
       },
       tags: [
         "Benchmarking",
