@@ -226,12 +226,13 @@ a:hover { text-decoration: underline; }
 
 .timeline__item {
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  column-gap: 40px;
+  grid-template-columns: 9.5rem 1fr;
+  column-gap: 36px;
 }
 
 .timeline__period {
-  padding-top: 4px;
+  padding-top: 5px;
+  white-space: nowrap;
   font-size: 15px;
   line-height: 1.4;
   letter-spacing: -0.012em;
@@ -429,6 +430,13 @@ a:hover { text-decoration: underline; }
 .foot {
   border-top: 1px solid var(--hairline);
   padding: 40px 0 56px;
+}
+
+.foot__note {
+  margin-bottom: 18px;
+  font-size: 15px;
+  letter-spacing: -0.016em;
+  color: var(--ink-2);
 }
 
 .foot__links {

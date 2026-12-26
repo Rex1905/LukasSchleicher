@@ -81,6 +81,11 @@
     var desc = $('meta[name="description"]');
     if (desc && roleText) { desc.setAttribute('content', name + ' — ' + roleText); }
 
+    var note = $('.foot__note');
+    var noteText = t(site.availability);
+    note.textContent = noteText;
+    note.hidden = !noteText;
+
     var list = $('.foot__links');
     list.textContent = '';
     (site.links || []).forEach(function (link) {
@@ -107,14 +112,17 @@
     root.textContent = '';
 
     (data.timeline || []).forEach(function (item) {
-      var current = !item.to;
+      // current: true markiert eine laufende Station, die trotzdem ein
+      // geplantes Enddatum hat (z.B. ein Studium mit Abschlusstermin).
+      var current = ('current' in item) ? !!item.current : !item.to;
 
       var li = el('li', 'timeline__item' + (current ? ' timeline__item--current' : ''));
 
       var period = el('div', 'timeline__period');
+      var end = item.to || (current ? ui('present') : '');
       period.appendChild(el('span', null, item.from || ''));
-      if (item.from && (item.to || current)) {
-        period.appendChild(el('span', null, '\u2013' + (current ? ui('present') : item.to)));
+      if (item.from && end) {
+        period.appendChild(el('span', null, '\u2013' + end));
       }
       li.appendChild(period);
 
@@ -182,7 +190,7 @@
         card.appendChild(dl);
       }
 
-      var tags = (project.tags || []).filter(Boolean);
+      var tags = (project.tags || []).map(t).filter(Boolean);
       if (tags.length) {
         var ul = el('ul', 'project__tags');
         tags.forEach(function (tag) { ul.appendChild(el('li', null, tag)); });
