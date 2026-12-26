@@ -1,41 +1,46 @@
 /* ==================================================================
-   Lukas Schleicher — persoenliche Website
-   Visuelle Linie: Apples Systemwerte. Eine Schriftfamilie, extremer
-   Groessen- und Gewichtskontrast, negatives Tracking in Headlines,
-   grosszuegige Flaechen, genau ein Akzentblau.
+   Lukas Schleicher — persönliche Website
+   Drei Farben: Schwarz, Weiß, Rot. Der Rhythmus entsteht aus dem
+   Wechsel weißer und schwarzer Bänder; Rot ist knapp dosiert und
+   markiert nur, was zählt.
    ================================================================== */
 
-/* ---------- Tokens ---------- */
+/* ---------- Tokens ----------
+   Zwei Rottöne, weil kein einzelnes Rot auf Weiß und auf Schwarz
+   gleichzeitig WCAG AA erreicht. Die dunklen Bänder schreiben die
+   Variablen lokal um, siehe .band--dark. */
 :root {
-  --bg:        #fbfbfd;
-  --tint:      #f5f5f7;
-  --ink:       #1d1d1f;
-  --ink-2:     #6e6e73;
-  --hairline:  #d2d2d7;
-  --accent:    #0071e3;
-  --bar-bg:    rgba(251, 251, 253, 0.72);
+  --paper:  #ffffff;
+  --ink:    #000000;
+  --grey:   #5c5c5c;
+  --rule:   #e2e2e2;
+  --red:    #d92415;
+
+  --night:    #0a0a0a;
+  --ink-up:   #ffffff;
+  --grey-up:  #9a9a9a;
+  --rule-up:  #2b2b2b;
+  --red-up:   #ff4b3a;
 
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
           "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  --wrap:   980px;
-  --gutter: 22px;
-  --radius: 18px;
+  --wrap:   1080px;
+  --gutter: 24px;
 
-  /* Apples eigene Beschleunigungskurve */
   --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:       #000000;
-    --tint:     #101012;
-    --ink:      #f5f5f7;
-    --ink-2:    #a1a1a6;
-    --hairline: #38383c;
-    --accent:   #2997ff;
-    --bar-bg:   rgba(0, 0, 0, 0.72);
-  }
+/* Ein dunkles Band schreibt die Tokens um, damit jede Komponente
+   darin ohne eigene Sonderregel richtig aussieht. */
+.band--dark {
+  background: var(--night);
+  color: var(--ink-up);
+  --paper: var(--night);
+  --ink:   var(--ink-up);
+  --grey:  var(--grey-up);
+  --rule:  var(--rule-up);
+  --red:   var(--red-up);
 }
 
 /* ---------- Reset ---------- */
@@ -45,32 +50,31 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
+  background: var(--paper);
 }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
   font-size: 17px;
-  line-height: 1.47059;
-  letter-spacing: -0.022em;
-  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.016em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { max-width: 100%; display: block; }
 
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a { color: var(--red); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--red);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 .wrap {
@@ -87,10 +91,10 @@ a:hover { text-decoration: underline; }
   transform: translate(-50%, -200%);
   z-index: 100;
   background: var(--ink);
-  color: var(--bg);
-  padding: 10px 20px;
-  border-radius: 980px;
+  color: var(--paper);
+  padding: 11px 22px;
   font-size: 14px;
+  font-weight: 500;
 }
 .skip:focus { transform: translate(-50%, 0); text-decoration: none; }
 
@@ -99,130 +103,162 @@ a:hover { text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--bar-bg);
-  border-bottom: 1px solid var(--hairline);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid var(--rule);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
 }
 
 .bar__inner {
   max-width: var(--wrap);
   margin-inline: auto;
   padding: 0 var(--gutter);
-  height: 52px;
+  height: 60px;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 30px;
 }
 
 .bar__name {
   color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
-.bar__name:hover { text-decoration: none; opacity: 0.7; }
+.bar__name:hover { text-decoration: none; }
+/* Der Nachname trägt den Akzent — der einzige Farbtupfer in der Leiste. */
+.bar__name em { font-style: normal; color: var(--red); }
 
 .bar__links {
   display: flex;
-  gap: 26px;
+  gap: 28px;
   margin-right: auto;
 }
 .bar__links a {
   color: var(--ink);
-  font-size: 14px;
-  letter-spacing: -0.016em;
-  opacity: 0.85;
+  font-size: 15px;
+  letter-spacing: -0.014em;
 }
-.bar__links a:hover { text-decoration: none; opacity: 1; }
+.bar__links a:hover {
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 var(--red);
+}
 
 /* ---------- Segmentierte Steuerung (Sprache + Filter) ---------- */
 .seg {
   display: inline-flex;
-  padding: 2px;
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
-  border-radius: 980px;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule);
 }
 
 .seg__btn {
   appearance: none;
   border: 0;
   background: transparent;
-  color: var(--ink-2);
+  color: var(--grey);
   font-family: inherit;
   font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  padding: 5px 13px;
-  border-radius: 980px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  padding: 6px 14px;
   cursor: pointer;
-  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .seg__btn:hover { color: var(--ink); }
 
 .seg__btn[aria-pressed="true"] {
-  background: var(--bg);
-  color: var(--ink);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-@media (prefers-color-scheme: dark) {
-  .seg__btn[aria-pressed="true"] {
-    background: #2c2c2e;
-    box-shadow: none;
-  }
+  background: var(--ink);
+  color: var(--paper);
 }
 
 /* ---------- Kopfbereich ---------- */
-.masthead {
-  padding: 92px 0 20px;
-}
+.masthead { padding: 96px 0 0; }
 
 .masthead__name {
-  font-size: clamp(44px, 9vw, 80px);
-  line-height: 1.05;
+  font-size: clamp(50px, 10.5vw, 104px);
+  line-height: 0.98;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.035em;
 }
 
 .masthead__role {
-  margin-top: 14px;
-  max-width: 34em;
-  font-size: clamp(19px, 2.6vw, 24px);
-  line-height: 1.33;
-  letter-spacing: 0.004em;
-  color: var(--ink-2);
+  margin-top: 22px;
+  max-width: 24em;
+  font-size: clamp(19px, 2.3vw, 23px);
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: var(--grey);
+}
+
+/* Faktenzeile: vier Angaben, die ein Leser zuerst sucht. */
+.facts {
+  margin-top: 64px;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 28px;
+}
+
+.facts__item dd { margin: 0; }
+
+.facts__lead {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.014em;
+}
+.facts__detail {
+  margin-top: 2px;
+  font-size: 15px;
+  letter-spacing: -0.014em;
+  color: var(--grey);
+}
+
+/* ---------- Zitatband ---------- */
+.quote {
+  margin-top: 90px;
+  padding: 108px 0 112px;
+}
+
+.quote__text {
+  max-width: 17em;
+  font-size: clamp(34px, 6.4vw, 70px);
+  line-height: 1.08;
+  font-weight: 350;
+  letter-spacing: -0.028em;
+}
+
+/* Das hervorgehobene Wort: kursiv und rot, wie in der Vorlage. */
+.quote__text em {
+  font-style: italic;
+  color: var(--red);
 }
 
 /* ---------- Abschnitte ---------- */
-.section { padding: 86px 0 96px; }
-
-.section--tinted {
-  background: var(--tint);
-  border-top: 1px solid var(--hairline);
-}
+.section { padding: 104px 0 112px; }
 
 .section__title {
-  font-size: clamp(32px, 5vw, 48px);
-  line-height: 1.08;
+  font-size: clamp(34px, 5.4vw, 56px);
+  line-height: 1.04;
   font-weight: 600;
-  letter-spacing: -0.003em;
+  letter-spacing: -0.03em;
 }
 
 .section__intro {
-  margin-top: 12px;
-  max-width: 36em;
+  margin-top: 16px;
+  max-width: 34em;
   font-size: 19px;
   line-height: 1.42;
-  letter-spacing: 0.012em;
-  color: var(--ink-2);
+  letter-spacing: -0.012em;
+  color: var(--grey);
 }
 
 /* ---------- Timeline ----------
-   Durchgehende Haarlinien-Schiene. Gerechtfertigt, weil der
-   Werdegang wirklich eine Sequenz ist.                          */
-.timeline { margin-top: 56px; }
+   Durchgehende Haarlinien-Schiene; gerechtfertigt, weil der
+   Werdegang wirklich eine Sequenz ist. */
+.timeline { margin-top: 60px; }
 
 .timeline__item {
   display: grid;
@@ -231,20 +267,19 @@ a:hover { text-decoration: underline; }
 }
 
 .timeline__period {
-  padding-top: 5px;
-  white-space: nowrap;
+  padding-top: 6px;
   font-size: 15px;
-  line-height: 1.4;
-  letter-spacing: -0.012em;
-  color: var(--ink-2);
+  letter-spacing: -0.01em;
+  color: var(--grey);
   font-variant-numeric: tabular-nums;
   text-align: right;
+  white-space: nowrap;
 }
 
 .timeline__body {
   position: relative;
-  border-left: 1px solid var(--hairline);
-  padding: 0 0 52px 40px;
+  border-left: 1px solid var(--rule);
+  padding: 0 0 54px 36px;
 }
 .timeline__item:last-child .timeline__body {
   border-left-color: transparent;
@@ -257,82 +292,76 @@ a:hover { text-decoration: underline; }
   top: 0;
   width: 1px;
   height: 2.6em;
-  background: var(--hairline);
+  background: var(--rule);
 }
 
 .timeline__body::before {
   content: "";
   position: absolute;
   left: -4px;
-  top: 11px;
+  top: 12px;
   width: 7px;
   height: 7px;
-  border-radius: 50%;
-  background: var(--hairline);
+  background: var(--rule);
 }
-/* Der aktuelle Eintrag traegt den einzigen Akzent der Seite. */
+/* Laufende Stationen tragen den roten Punkt. */
 .timeline__item--current .timeline__body::before {
-  background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+  background: var(--red);
+  width: 9px;
+  height: 9px;
+  left: -5px;
 }
 
 .timeline__role {
-  font-size: clamp(22px, 3vw, 28px);
-  line-height: 1.15;
+  font-size: clamp(22px, 2.8vw, 29px);
+  line-height: 1.14;
   font-weight: 600;
-  letter-spacing: 0.004em;
+  letter-spacing: -0.022em;
 }
 
 .timeline__org {
-  margin-top: 5px;
+  margin-top: 6px;
   font-size: 17px;
-  letter-spacing: -0.018em;
-  color: var(--ink-2);
+  letter-spacing: -0.014em;
+  color: var(--grey);
 }
 
-.timeline__text {
-  margin-top: 14px;
-  max-width: 36em;
-}
+.timeline__text { margin-top: 15px; max-width: 36em; }
 
 .timeline__points {
-  margin-top: 14px;
+  margin-top: 15px;
   max-width: 36em;
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 .timeline__points li {
   position: relative;
-  padding-left: 20px;
-  color: var(--ink-2);
+  padding-left: 22px;
+  color: var(--grey);
 }
 .timeline__points li::before {
   content: "";
   position: absolute;
   left: 2px;
-  top: 11px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--hairline);
+  top: 10px;
+  width: 6px;
+  height: 1px;
+  background: var(--red);
 }
 
-/* Eintritts-Sequenz: der einzige nicht ausgeloeste Bewegungsmoment. */
+/* Eintritts-Sequenz: der einzige nicht ausgelöste Bewegungsmoment. */
 .js .timeline__item {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
-.js .timeline__item.is-in {
-  opacity: 1;
-  transform: none;
-}
+.js .timeline__item.is-in { opacity: 1; transform: none; }
 
 /* ---------- Projekte ---------- */
-.seg--filter { margin-top: 32px; }
+.seg--filter { margin-top: 36px; }
 
 .projects {
-  margin-top: 28px;
+  margin-top: 30px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
@@ -341,154 +370,139 @@ a:hover { text-decoration: underline; }
 .project {
   display: flex;
   flex-direction: column;
-  background: var(--bg);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-  padding: 32px 30px;
+  border: 1px solid var(--rule);
+  padding: 34px 32px;
 }
 
 .project__year {
   font-size: 14px;
-  letter-spacing: -0.016em;
-  color: var(--ink-2);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--red);
   font-variant-numeric: tabular-nums;
 }
 
 .project__title {
-  margin-top: 6px;
-  font-size: 24px;
-  line-height: 1.16;
+  margin-top: 10px;
+  font-size: 25px;
+  line-height: 1.14;
   font-weight: 600;
-  letter-spacing: 0.009em;
+  letter-spacing: -0.024em;
 }
 
 .project__context {
-  margin-top: 5px;
+  margin-top: 7px;
   font-size: 15px;
-  letter-spacing: -0.014em;
-  color: var(--ink-2);
+  letter-spacing: -0.012em;
+  color: var(--grey);
 }
 
-.project__text { margin-top: 16px; }
+.project__text { margin-top: 18px; }
 
-.project__detail { margin-top: 16px; }
+.project__detail { margin-top: 18px; }
 .project__detail dt {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.016em;
-  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--red);
 }
 .project__detail dd {
-  margin: 3px 0 0;
+  margin-top: 4px;
   font-size: 16px;
   line-height: 1.45;
+  color: var(--grey);
 }
-.project__detail dt + dd + dt { margin-top: 12px; }
+.project__detail dt + dd + dt { margin-top: 14px; }
 
 .project__tags {
-  margin-top: 20px;
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 .project__tags li {
   font-size: 13px;
-  letter-spacing: -0.01em;
-  color: var(--ink-2);
-  border: 1px solid var(--hairline);
-  border-radius: 980px;
-  padding: 3px 11px;
+  letter-spacing: -0.008em;
+  color: var(--grey);
+  border: 1px solid var(--rule);
+  padding: 4px 11px;
 }
 
-/* Eigenes Fusselement statt Rahmen am Link selbst: so spannt der Trenner
-   ueber die volle Kartenbreite, waehrend der Link nur so breit ist wie sein
-   Text. margin-top:auto schiebt ihn an die Unterkante, damit der Link in
-   allen Karten einer Reihe auf gleicher Hoehe sitzt. */
 .project__foot {
   margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px solid var(--hairline);
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
 }
-
-/* Der Abstand ueber dem Trenner muss vom Element darueber kommen, weil
-   margin-top:auto den freien Platz schluckt. */
-.project > :has(+ .project__foot) { margin-bottom: 22px; }
+/* Der Abstand über dem Trenner muss vom Element darüber kommen,
+   weil margin-top:auto den freien Platz schluckt. */
+.project > :has(+ .project__foot) { margin-bottom: 24px; }
 
 .project__link {
   display: inline-block;
   font-size: 16px;
-  letter-spacing: -0.02em;
+  font-weight: 550;
+  letter-spacing: -0.016em;
 }
 
 .projects__empty {
   grid-column: 1 / -1;
-  padding: 40px 0;
-  color: var(--ink-2);
+  padding: 44px 0;
+  color: var(--grey);
 }
 
-/* ---------- Fusszeile ---------- */
+/* ---------- Fußzeile ---------- */
 .foot {
-  border-top: 1px solid var(--hairline);
-  padding: 40px 0 56px;
-}
-
-.foot__note {
-  margin-bottom: 18px;
-  font-size: 15px;
-  letter-spacing: -0.016em;
-  color: var(--ink-2);
+  border-top: 1px solid var(--rule);
+  padding: 44px 0 60px;
 }
 
 .foot__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 26px;
 }
 .foot__links a {
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 550;
   letter-spacing: -0.016em;
 }
 
 .foot__legal {
-  margin-top: 18px;
+  margin-top: 20px;
   font-size: 13px;
-  letter-spacing: -0.01em;
-  color: var(--ink-2);
+  letter-spacing: -0.008em;
+  color: var(--grey);
 }
 
-.noscript {
-  padding: 40px var(--gutter);
-  color: var(--ink-2);
-}
+.noscript { padding: 44px var(--gutter); color: var(--grey); }
 .noscript p + p { margin-top: 10px; }
 
 /* ---------- Schmale Viewports ---------- */
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .projects { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 700px) {
-  .bar__inner { height: 48px; gap: 16px; }
+  .bar__inner { height: 54px; gap: 16px; }
   .bar__links { gap: 18px; }
 
-  .masthead { padding-top: 64px; }
-  .section  { padding: 64px 0 72px; }
+  .masthead { padding-top: 60px; }
+  .facts { margin-top: 44px; }
+  .quote { margin-top: 60px; padding: 72px 0 76px; }
+  .section { padding: 72px 0 80px; }
 
-  .timeline { margin-top: 40px; }
+  .timeline { margin-top: 44px; }
 
-  /* Jahreszahl rutscht ueber den Text. Damit die Schiene durchlaeuft,
-     tragen Jahreszahl und Textblock je eine Haarlinie - sie stossen
-     senkrecht aneinander und ergeben eine fortlaufende Linie.
-     Der Punkt wandert auf die Hoehe der Jahreszahl. */
-  .timeline__item {
-    grid-template-columns: 1fr;
-    column-gap: 0;
-  }
+  /* Jahreszahl rutscht über den Text. Damit die Schiene durchläuft,
+     tragen Jahreszahl und Textblock je eine Haarlinie — sie stoßen
+     senkrecht aneinander und ergeben eine fortlaufende Linie. */
+  .timeline__item { grid-template-columns: 1fr; column-gap: 0; }
   .timeline__period {
     position: relative;
-    padding: 0 0 4px 24px;
+    padding: 0 0 5px 26px;
     text-align: left;
-    border-left: 1px solid var(--hairline);
+    border-left: 1px solid var(--rule);
   }
   .timeline__period::before {
     content: "";
@@ -497,45 +511,47 @@ a:hover { text-decoration: underline; }
     top: 7px;
     width: 7px;
     height: 7px;
-    border-radius: 50%;
-    background: var(--hairline);
+    background: var(--rule);
   }
   .timeline__item--current .timeline__period::before {
-    background: var(--accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+    background: var(--red);
+    width: 9px;
+    height: 9px;
+    left: -5px;
   }
-  .timeline__body {
-    padding: 0 0 40px 24px;
-  }
+  .timeline__body { padding: 0 0 42px 26px; }
   .timeline__body::before { content: none; }
   .timeline__item:last-child .timeline__body::after { content: none; }
 
-  .project { padding: 26px 22px; }
+  .project { padding: 28px 24px; }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 430px) {
   .bar__links { display: none; }
+  .facts { grid-template-columns: 1fr; gap: 14px; }
 }
 
 /* ---------- Reduzierte Bewegung ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .timeline__item {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  .js .timeline__item { opacity: 1; transform: none; transition: none; }
   .seg__btn { transition: none; }
 }
 
 /* ---------- Druck ---------- */
 @media print {
-  .bar, .seg, .skip, .foot__legal { display: none; }
+  .bar, .seg, .skip { display: none; }
   body { font-size: 11pt; color: #000; background: #fff; }
-  .section, .section--tinted { background: #fff; padding: 18pt 0; border: 0; }
+  .band--dark {
+    background: #fff;
+    color: #000;
+    --paper: #fff; --ink: #000; --grey: #444; --rule: #bbb; --red: #000;
+  }
   .masthead { padding: 0 0 12pt; }
+  .quote { margin: 0; padding: 16pt 0; }
+  .quote__text { font-size: 18pt; }
+  .section { padding: 16pt 0; }
   .projects { grid-template-columns: 1fr 1fr; gap: 10pt; }
   .project, .timeline__item { break-inside: avoid; }
-  .project__foot { border-top-color: #ccc; }
   .js .timeline__item { opacity: 1; transform: none; }
 }

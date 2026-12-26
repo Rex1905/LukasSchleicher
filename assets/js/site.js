@@ -45,6 +45,17 @@
     return node;
   }
 
+  // Wandelt *Wort* in ein <em>. Baut echte Knoten statt innerHTML,
+  // damit Inhalte aus content.js nie als Markup gedeutet werden.
+  function emphasise(text) {
+    var frag = document.createDocumentFragment();
+    text.split('*').forEach(function (part, index) {
+      if (!part) { return; }
+      frag.appendChild(index % 2 ? el('em', null, part) : document.createTextNode(part));
+    });
+    return frag;
+  }
+
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) {
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
@@ -69,7 +80,9 @@
     var site = data.site || {};
     var name = site.name || '';
 
-    $('.bar__name').textContent      = name;
+    var parts = name.split(' ');
+    $('.bar__name span').textContent = parts.slice(0, -1).join(' ');
+    $('.bar__name em').textContent   = parts[parts.length - 1];
     $('.masthead__name').textContent = name;
 
     var role = $('.masthead__role');
@@ -81,10 +94,24 @@
     var desc = $('meta[name="description"]');
     if (desc && roleText) { desc.setAttribute('content', name + ' — ' + roleText); }
 
-    var note = $('.foot__note');
-    var noteText = t(site.availability);
-    note.textContent = noteText;
-    note.hidden = !noteText;
+    var quote = $('.quote__text');
+    var quoteText = t(site.quote);
+    quote.textContent = '';
+    if (quoteText) { quote.appendChild(emphasise(quoteText)); }
+    $('.quote').hidden = !quoteText;
+
+    var facts = $('.facts');
+    facts.textContent = '';
+    (site.facts || []).forEach(function (fact) {
+      var lead = t(fact.lead);
+      if (!lead) { return; }
+      // dt und dd gehören in ein gemeinsames div, sonst zählt das
+      // Grid sie als zwei getrennte Spalten.
+      var item = el('div', 'facts__item');
+      item.appendChild(el('dt', 'facts__lead', lead));
+      item.appendChild(el('dd', 'facts__detail', t(fact.detail)));
+      facts.appendChild(item);
+    });
 
     var list = $('.foot__links');
     list.textContent = '';

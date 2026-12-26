@@ -19,14 +19,28 @@ window.CV = {
     name: "Lukas Schleicher",
 
     role: {
-      de: "Management & Technology (M.Sc.) an der TU München. Produkt, Strategie und die Datenarbeit, die Zahlen erst vergleichbar macht.",
-      en: "Management & Technology (M.Sc.) at TU Munich. Product, strategy, and the data work that makes numbers comparable."
+      de: "Produkt, Strategie und die Datenarbeit, die Zahlen erst vergleichbar macht.",
+      en: "Product, strategy, and the data work that makes numbers comparable."
     },
 
-    availability: {
-      de: "Vollzeit verfügbar ab Januar 2027, Masterabschluss im März 2027.",
-      en: "Available full-time from January 2027; M.Sc. completes March 2027."
+    // Leitsatz im schwarzen Band. Das Wort zwischen *Sternchen*
+    // erscheint kursiv und rot — genau eins pro Satz, sonst verpufft es.
+    quote: {
+      de: "Die eleganteste Lösung ist selten die, die *gebaut* wird. Ich arbeite an der, die es wird.",
+      en: "The most elegant solution is rarely the one that gets *built*. I work on the one that does."
     },
+
+    // Faktenzeile unter dem Namen: was ein Leser zuerst sucht.
+    facts: [
+      { lead: { de: "München", en: "Munich" },
+        detail: { de: "Vollzeit ab Januar 2027", en: "Full-time from January 2027" } },
+      { lead: { de: "TU München", en: "TU Munich" },
+        detail: { de: "M.Sc. Management & Technology, 03/2027", en: "M.Sc. Management & Technology, 03/2027" } },
+      { lead: { de: "Deutsch & Englisch", en: "German & English" },
+        detail: { de: "Muttersprache, verhandlungssicher", en: "Native, fluent" } },
+      { lead: { de: "Produkt & Strategie", en: "Product & strategy" },
+        detail: { de: "mit eigenen Datenpipelines", en: "with my own data pipelines" } }
+    ],
 
     links: [
       { label: "E-Mail",   href: "mailto:lukas@schleicher-aachen.de" },
