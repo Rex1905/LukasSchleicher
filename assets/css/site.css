@@ -196,12 +196,20 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Faktenzeile: vier Angaben, die ein Leser zuerst sucht. */
 .facts {
-  margin-top: 64px;
-  padding: 22px 0 0;
-  border-top: 1px solid var(--rule);
+  margin-top: 60px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px 28px;
+  gap: 16px;
+}
+
+/* Jede Angabe in einem eigenen Rahmen: rote Kontur, keine Füllung,
+   damit der Text unverändert lesbar bleibt. Die Grid-Zellen sind von
+   Haus aus gleich hoch, deshalb stehen die Rahmen auf einer Linie,
+   auch wenn ein Text zweizeilig umbricht. */
+.facts__item {
+  border: 1px solid var(--red);
+  border-radius: 14px;
+  padding: 16px 18px;
 }
 
 .facts__item dd { margin: 0; }
@@ -523,6 +531,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .masthead { padding-top: 60px; }
   .facts { margin-top: 44px; }
+  .facts__item { padding: 14px 16px; border-radius: 12px; }
   .quote { margin-top: 60px; padding: 72px 0 76px; }
   .quote__inner { grid-template-columns: 1fr; gap: 44px; }
   .portrait { max-width: 300px; }
