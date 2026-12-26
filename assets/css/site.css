@@ -127,6 +127,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   white-space: nowrap;
 }
 .bar__name:hover { text-decoration: none; }
+/* Der Nachname steht im HTML in einem <em>. Die Farbe kommt
+   inzwischen von .bar__name, aber die Kursivschrift muss hier
+   weiterhin zurückgesetzt werden. */
+.bar__name em { font-style: normal; }
 
 .bar__links {
   display: flex;
