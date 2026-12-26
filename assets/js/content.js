@@ -135,10 +135,21 @@ window.CV = {
     {
       from: "09/2022", to: "01/2023",
       role:  { de: "Auslandssemester", en: "Exchange semester" },
+      // Ort weggelassen: steckt bereits im Namen der Hochschule.
       org:   { de: "University of California, Irvine", en: "University of California, Irvine" },
-      place: { de: "Irvine", en: "Irvine" },
-      text:  { de: "GPA 4,0.", en: "GPA 4.0." },
-      points: []
+      place: { de: "", en: "" },
+      text:  {
+        de: "Certificate in Innovation Management and Entrepreneurship, verliehen im Dezember 2022. Fünf Module, 15 Quarter Units, GPA 4,0.",
+        en: "Certificate in Innovation Management and Entrepreneurship, awarded December 2022. Five modules, 15 quarter units, GPA 4.0."
+      },
+      // Modultitel sind Eigennamen und bleiben in beiden Sprachen englisch.
+      points: [
+        "Design Thinking and Innovation",
+        "Entrepreneurship Ecosystem and Economics",
+        "Business Model Design",
+        "Marketing and Business Development",
+        "Managing Innovative Teams"
+      ]
     },
     {
       from: "09/2019", to: "08/2023",
