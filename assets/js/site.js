@@ -100,6 +100,18 @@
     if (quoteText) { quote.appendChild(emphasise(quoteText)); }
     $('.quote').hidden = !quoteText;
 
+    var portrait = $('.portrait');
+    var img = $('.portrait__img');
+    var pic = site.portrait || {};
+    if (pic.src) {
+      img.src = pic.src;
+      img.alt = t(pic.alt);
+      portrait.hidden = false;
+    } else {
+      img.removeAttribute('src');
+      portrait.hidden = true;
+    }
+
     var facts = $('.facts');
     facts.textContent = '';
     (site.facts || []).forEach(function (fact) {
@@ -144,6 +156,7 @@
       var current = ('current' in item) ? !!item.current : !item.to;
 
       var li = el('li', 'timeline__item' + (current ? ' timeline__item--current' : ''));
+      li.setAttribute('data-reveal', '');
 
       var period = el('div', 'timeline__period');
       var end = item.to || (current ? ui('present') : '');
@@ -245,11 +258,12 @@
   var observer = null;
 
   function revealAll() {
-    $$('.timeline__item').forEach(function (item) { item.classList.add('is-in'); });
+    $$('[data-reveal]').forEach(function (item) { item.classList.add('is-in'); });
   }
 
-  function observeTimeline() {
-    var items = $$('.timeline__item');
+  // Beobachtet alles mit data-reveal: Timeline-Einträge und das Porträt.
+  function observeReveals() {
+    var items = $$('[data-reveal]');
 
     var reduced = window.matchMedia &&
                   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -269,7 +283,7 @@
             entry.target.classList.add('is-in');
             observer.unobserve(entry.target);
           });
-      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.2 });
 
       items.forEach(function (item) { observer.observe(item); });
     } catch (e) {
@@ -293,7 +307,7 @@
     renderShell();
     renderTimeline();
     renderProjects();
-    observeTimeline();
+    observeReveals();
     setPressed($$('[data-lang]'), lang, 'data-lang');
     setPressed($$('[data-filter]'), filter, 'data-filter');
   }
@@ -320,6 +334,6 @@
   // Letzte Absicherung: sollte die Eintritts-Sequenz aus irgendeinem Grund
   // nicht ausloesen, wird der Inhalt nach kurzer Zeit trotzdem sichtbar.
   window.setTimeout(function () {
-    if (!document.querySelector('.timeline__item.is-in')) { revealAll(); }
+    if (!document.querySelector('[data-reveal].is-in')) { revealAll(); }
   }, 2500);
 })();

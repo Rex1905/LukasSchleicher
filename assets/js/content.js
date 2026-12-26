@@ -30,6 +30,12 @@ window.CV = {
       en: "The most elegant solution is rarely the one that gets *built*. I work on the one that does."
     },
 
+    // Porträt im schwarzen Band. src leeren, um es auszublenden.
+    portrait: {
+      src: "assets/img/lukas-schleicher.webp",
+      alt: { de: "Porträt von Lukas Schleicher", en: "Portrait of Lukas Schleicher" }
+    },
+
     // Faktenzeile unter dem Namen: was ein Leser zuerst sucht.
     facts: [
       { lead: { de: "München", en: "Munich" },

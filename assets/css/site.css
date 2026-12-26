@@ -222,12 +222,30 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   padding: 108px 0 112px;
 }
 
+.quote__inner {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  align-items: center;
+  gap: 72px;
+}
+
 .quote__text {
-  max-width: 17em;
-  font-size: clamp(34px, 6.4vw, 70px);
-  line-height: 1.08;
+  font-size: clamp(32px, 4.8vw, 54px);
+  line-height: 1.1;
   font-weight: 350;
   letter-spacing: -0.028em;
+}
+
+/* Porträt. Graustufen, damit das Bild die drei Farben nicht sprengt —
+   für Farbe die filter-Zeile entfernen. */
+.portrait { margin: 0; }
+
+.portrait__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 1121;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.04);
 }
 
 /* Das hervorgehobene Wort: kursiv und rot, wie in der Vorlage. */
@@ -349,13 +367,23 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   background: var(--red);
 }
 
-/* Eintritts-Sequenz: der einzige nicht ausgelöste Bewegungsmoment. */
-.js .timeline__item {
+/* Eintritts-Sequenz: der einzige nicht ausgelöste Bewegungsmoment.
+   Gilt für alles mit data-reveal. */
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
-.js .timeline__item.is-in { opacity: 1; transform: none; }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Das Porträt kommt langsamer und aus etwas weiter unten.
+   Der Endzustand braucht eine eigene Regel: .js [data-reveal].is-in
+   ist gleich spezifisch und stünde sonst wirkungslos davor. */
+.js .portrait[data-reveal] {
+  transform: translateY(28px);
+  transition: opacity 1.5s var(--ease), transform 1.5s var(--ease);
+}
+.js .portrait[data-reveal].is-in { transform: none; }
 
 /* ---------- Projekte ---------- */
 .seg--filter { margin-top: 36px; }
@@ -478,6 +506,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .noscript p + p { margin-top: 10px; }
 
 /* ---------- Schmale Viewports ---------- */
+@media (max-width: 1000px) {
+  .quote__inner { grid-template-columns: 1fr 250px; gap: 48px; }
+}
+
 @media (max-width: 900px) {
   .projects { grid-template-columns: 1fr; }
   .facts { grid-template-columns: repeat(2, 1fr); }
@@ -490,6 +522,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .masthead { padding-top: 60px; }
   .facts { margin-top: 44px; }
   .quote { margin-top: 60px; padding: 72px 0 76px; }
+  .quote__inner { grid-template-columns: 1fr; gap: 44px; }
+  .portrait { max-width: 300px; }
   .section { padding: 72px 0 80px; }
 
   .timeline { margin-top: 44px; }
@@ -534,7 +568,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- Reduzierte Bewegung ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .timeline__item { opacity: 1; transform: none; transition: none; }
+  .js [data-reveal],
+  .js .portrait[data-reveal] { opacity: 1; transform: none; transition: none; }
   .seg__btn { transition: none; }
 }
 
@@ -549,9 +584,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   }
   .masthead { padding: 0 0 12pt; }
   .quote { margin: 0; padding: 16pt 0; }
+  .quote__inner { grid-template-columns: 1fr 150px; gap: 24pt; }
   .quote__text { font-size: 18pt; }
+  .portrait__img { filter: grayscale(1); }
   .section { padding: 16pt 0; }
   .projects { grid-template-columns: 1fr 1fr; gap: 10pt; }
   .project, .timeline__item { break-inside: avoid; }
-  .js .timeline__item { opacity: 1; transform: none; }
+  .js [data-reveal] { opacity: 1; transform: none; }
 }
