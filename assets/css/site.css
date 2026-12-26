@@ -153,6 +153,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--rule);
+  border-radius: 999px;
 }
 
 .seg__btn {
@@ -165,13 +166,17 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-weight: 550;
   letter-spacing: 0.01em;
   padding: 6px 14px;
+  border-radius: 999px;
   cursor: pointer;
   transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .seg__btn:hover { color: var(--ink); }
 
+/* Gilt für beide segmentierten Steuerungen: Sprachumschalter und
+   Projektfilter. Soll nur der Sprachumschalter rot sein, hier
+   .bar .seg__btn[aria-pressed="true"] schreiben. */
 .seg__btn[aria-pressed="true"] {
-  background: var(--ink);
+  background: var(--red);
   color: var(--paper);
 }
 
