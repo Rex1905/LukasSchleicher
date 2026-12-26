@@ -1,0 +1,533 @@
+/* ==================================================================
+   Lukas Schleicher — persoenliche Website
+   Visuelle Linie: Apples Systemwerte. Eine Schriftfamilie, extremer
+   Groessen- und Gewichtskontrast, negatives Tracking in Headlines,
+   grosszuegige Flaechen, genau ein Akzentblau.
+   ================================================================== */
+
+/* ---------- Tokens ---------- */
+:root {
+  --bg:        #fbfbfd;
+  --tint:      #f5f5f7;
+  --ink:       #1d1d1f;
+  --ink-2:     #6e6e73;
+  --hairline:  #d2d2d7;
+  --accent:    #0071e3;
+  --bar-bg:    rgba(251, 251, 253, 0.72);
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+          "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --wrap:   980px;
+  --gutter: 22px;
+  --radius: 18px;
+
+  /* Apples eigene Beschleunigungskurve */
+  --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:       #000000;
+    --tint:     #101012;
+    --ink:      #f5f5f7;
+    --ink-2:    #a1a1a6;
+    --hairline: #38383c;
+    --accent:   #2997ff;
+    --bar-bg:   rgba(0, 0, 0, 0.72);
+  }
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.47059;
+  letter-spacing: -0.022em;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; display: block; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translate(-50%, -200%);
+  z-index: 100;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 20px;
+  border-radius: 980px;
+  font-size: 14px;
+}
+.skip:focus { transform: translate(-50%, 0); text-decoration: none; }
+
+/* ---------- Navigationsleiste ---------- */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bar-bg);
+  border-bottom: 1px solid var(--hairline);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.bar__inner {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding: 0 var(--gutter);
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.bar__name {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.bar__name:hover { text-decoration: none; opacity: 0.7; }
+
+.bar__links {
+  display: flex;
+  gap: 26px;
+  margin-right: auto;
+}
+.bar__links a {
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: -0.016em;
+  opacity: 0.85;
+}
+.bar__links a:hover { text-decoration: none; opacity: 1; }
+
+/* ---------- Segmentierte Steuerung (Sprache + Filter) ---------- */
+.seg {
+  display: inline-flex;
+  padding: 2px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border-radius: 980px;
+}
+
+.seg__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 5px 13px;
+  border-radius: 980px;
+  cursor: pointer;
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.seg__btn:hover { color: var(--ink); }
+
+.seg__btn[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .seg__btn[aria-pressed="true"] {
+    background: #2c2c2e;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Kopfbereich ---------- */
+.masthead {
+  padding: 92px 0 20px;
+}
+
+.masthead__name {
+  font-size: clamp(44px, 9vw, 80px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.masthead__role {
+  margin-top: 14px;
+  max-width: 34em;
+  font-size: clamp(19px, 2.6vw, 24px);
+  line-height: 1.33;
+  letter-spacing: 0.004em;
+  color: var(--ink-2);
+}
+
+/* ---------- Abschnitte ---------- */
+.section { padding: 86px 0 96px; }
+
+.section--tinted {
+  background: var(--tint);
+  border-top: 1px solid var(--hairline);
+}
+
+.section__title {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.003em;
+}
+
+.section__intro {
+  margin-top: 12px;
+  max-width: 36em;
+  font-size: 19px;
+  line-height: 1.42;
+  letter-spacing: 0.012em;
+  color: var(--ink-2);
+}
+
+/* ---------- Timeline ----------
+   Durchgehende Haarlinien-Schiene. Gerechtfertigt, weil der
+   Werdegang wirklich eine Sequenz ist.                          */
+.timeline { margin-top: 56px; }
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  column-gap: 40px;
+}
+
+.timeline__period {
+  padding-top: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.timeline__body {
+  position: relative;
+  border-left: 1px solid var(--hairline);
+  padding: 0 0 52px 40px;
+}
+.timeline__item:last-child .timeline__body {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+.timeline__item:last-child .timeline__body::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 1px;
+  height: 2.6em;
+  background: var(--hairline);
+}
+
+.timeline__body::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hairline);
+}
+/* Der aktuelle Eintrag traegt den einzigen Akzent der Seite. */
+.timeline__item--current .timeline__body::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.timeline__role {
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0.004em;
+}
+
+.timeline__org {
+  margin-top: 5px;
+  font-size: 17px;
+  letter-spacing: -0.018em;
+  color: var(--ink-2);
+}
+
+.timeline__text {
+  margin-top: 14px;
+  max-width: 36em;
+}
+
+.timeline__points {
+  margin-top: 14px;
+  max-width: 36em;
+  display: grid;
+  gap: 8px;
+}
+.timeline__points li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--ink-2);
+}
+.timeline__points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--hairline);
+}
+
+/* Eintritts-Sequenz: der einzige nicht ausgeloeste Bewegungsmoment. */
+.js .timeline__item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.js .timeline__item.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Projekte ---------- */
+.seg--filter { margin-top: 32px; }
+
+.projects {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 32px 30px;
+}
+
+.project__year {
+  font-size: 14px;
+  letter-spacing: -0.016em;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.project__title {
+  margin-top: 6px;
+  font-size: 24px;
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: 0.009em;
+}
+
+.project__context {
+  margin-top: 5px;
+  font-size: 15px;
+  letter-spacing: -0.014em;
+  color: var(--ink-2);
+}
+
+.project__text { margin-top: 16px; }
+
+.project__detail { margin-top: 16px; }
+.project__detail dt {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+  color: var(--ink-2);
+}
+.project__detail dd {
+  margin: 3px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.project__detail dt + dd + dt { margin-top: 12px; }
+
+.project__tags {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.project__tags li {
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  border: 1px solid var(--hairline);
+  border-radius: 980px;
+  padding: 3px 11px;
+}
+
+/* Eigenes Fusselement statt Rahmen am Link selbst: so spannt der Trenner
+   ueber die volle Kartenbreite, waehrend der Link nur so breit ist wie sein
+   Text. margin-top:auto schiebt ihn an die Unterkante, damit der Link in
+   allen Karten einer Reihe auf gleicher Hoehe sitzt. */
+.project__foot {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Der Abstand ueber dem Trenner muss vom Element darueber kommen, weil
+   margin-top:auto den freien Platz schluckt. */
+.project > :has(+ .project__foot) { margin-bottom: 22px; }
+
+.project__link {
+  display: inline-block;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.projects__empty {
+  grid-column: 1 / -1;
+  padding: 40px 0;
+  color: var(--ink-2);
+}
+
+/* ---------- Fusszeile ---------- */
+.foot {
+  border-top: 1px solid var(--hairline);
+  padding: 40px 0 56px;
+}
+
+.foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.foot__links a {
+  font-size: 15px;
+  letter-spacing: -0.016em;
+}
+
+.foot__legal {
+  margin-top: 18px;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+
+.noscript {
+  padding: 40px var(--gutter);
+  color: var(--ink-2);
+}
+.noscript p + p { margin-top: 10px; }
+
+/* ---------- Schmale Viewports ---------- */
+@media (max-width: 860px) {
+  .projects { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .bar__inner { height: 48px; gap: 16px; }
+  .bar__links { gap: 18px; }
+
+  .masthead { padding-top: 64px; }
+  .section  { padding: 64px 0 72px; }
+
+  .timeline { margin-top: 40px; }
+
+  /* Jahreszahl rutscht ueber den Text. Damit die Schiene durchlaeuft,
+     tragen Jahreszahl und Textblock je eine Haarlinie - sie stossen
+     senkrecht aneinander und ergeben eine fortlaufende Linie.
+     Der Punkt wandert auf die Hoehe der Jahreszahl. */
+  .timeline__item {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+  .timeline__period {
+    position: relative;
+    padding: 0 0 4px 24px;
+    text-align: left;
+    border-left: 1px solid var(--hairline);
+  }
+  .timeline__period::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--hairline);
+  }
+  .timeline__item--current .timeline__period::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .timeline__body {
+    padding: 0 0 40px 24px;
+  }
+  .timeline__body::before { content: none; }
+  .timeline__item:last-child .timeline__body::after { content: none; }
+
+  .project { padding: 26px 22px; }
+}
+
+@media (max-width: 420px) {
+  .bar__links { display: none; }
+}
+
+/* ---------- Reduzierte Bewegung ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .timeline__item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .seg__btn { transition: none; }
+}
+
+/* ---------- Druck ---------- */
+@media print {
+  .bar, .seg, .skip, .foot__legal { display: none; }
+  body { font-size: 11pt; color: #000; background: #fff; }
+  .section, .section--tinted { background: #fff; padding: 18pt 0; border: 0; }
+  .masthead { padding: 0 0 12pt; }
+  .projects { grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .project, .timeline__item { break-inside: avoid; }
+  .project__foot { border-top-color: #ccc; }
+  .js .timeline__item { opacity: 1; transform: none; }
+}

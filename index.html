@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lukas Schleicher</title>
+<meta name="description" content="Werdegang sowie akademische und berufliche Projekte von Lukas Schleicher.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-ui="skipLink">Zum Inhalt springen</a>
+
+<header class="bar">
+  <nav class="bar__inner" aria-label="Hauptnavigation">
+    <a class="bar__name" href="#top"></a>
+    <ul class="bar__links">
+      <li><a href="#career"   data-ui="navCareer">Werdegang</a></li>
+      <li><a href="#projects" data-ui="navProjects">Projekte</a></li>
+    </ul>
+    <div class="seg" role="group" data-ui-label="langLabel" aria-label="Sprache">
+      <button type="button" class="seg__btn" data-lang="de" aria-pressed="true"><span>DE</span></button>
+      <button type="button" class="seg__btn" data-lang="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="masthead" id="top">
+    <div class="wrap">
+      <h1 class="masthead__name"></h1>
+      <p class="masthead__role"></p>
+    </div>
+  </div>
+
+  <section class="section" id="career" aria-labelledby="career-title">
+    <div class="wrap">
+      <h2 class="section__title" id="career-title" data-ui="careerTitle">Werdegang</h2>
+      <p class="section__intro" data-ui="careerIntro"></p>
+      <ol class="timeline"></ol>
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 class="section__title" id="projects-title" data-ui="projectsTitle">Projekte</h2>
+      <p class="section__intro" data-ui="projectsIntro"></p>
+      <div class="seg seg--filter" role="group" aria-label="Filter">
+        <button type="button" class="seg__btn" data-filter="all"      aria-pressed="true"><span data-ui="filterAll">Alle</span></button>
+        <button type="button" class="seg__btn" data-filter="academic" aria-pressed="false"><span data-ui="filterAcademic">Akademisch</span></button>
+        <button type="button" class="seg__btn" data-filter="work"     aria-pressed="false"><span data-ui="filterWork">Beruflich</span></button>
+      </div>
+      <div class="projects"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <ul class="foot__links"></ul>
+    <p class="foot__legal"></p>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap noscript">
+    <p>Diese Seite baut ihre Inhalte mit JavaScript auf. Bitte aktiviere JavaScript, oder schreib mir an
+       <a href="mailto:lukas@schleicher-aachen.de">lukas@schleicher-aachen.de</a>.</p>
+    <p lang="en">This page builds its content with JavaScript. Please enable JavaScript, or email
+       <a href="mailto:lukas@schleicher-aachen.de">lukas@schleicher-aachen.de</a>.</p>
+  </div>
+</noscript>
+
+<script src="assets/js/content.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
