@@ -92,7 +92,7 @@ window.CV = {
     navLooking:     { de: "Was ich suche", en: "What I want" },
     caseEyebrow:    { de: "Im Detail", en: "In depth" },
     lookingTitle:   { de: "Was ich suche", en: "What I'm looking for" },
-    lookingCta:     { de: "Schreib mir", en: "Get in touch" },
+    lookingCta:     { de: "Melden Sie sich gerne", en: "Feel free to get in touch" },
     engagementTitle: { de: "Engagement & Führung", en: "Leadership & Community" },
     engagementIntro: {
       de: "Wo ich neben Studium und Beruf Verantwortung übernehme, und wie ich in die Münchner Gründerszene hineingewachsen bin.",
