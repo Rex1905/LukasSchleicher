@@ -546,6 +546,52 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   color: var(--grey);
 }
 
+/* ---------- Abschlussband ---------- */
+.looking {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.looking__lead {
+  margin-top: 20px;
+  max-width: 30em;
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.45;
+  letter-spacing: -0.014em;
+  color: var(--grey);
+}
+
+.looking__cta { margin-top: 32px; }
+
+/* Einziger echter Handlungsaufruf der Seite. */
+.button {
+  display: inline-block;
+  background: var(--red);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  padding: 14px 28px;
+  border-radius: 999px;
+}
+.button:hover { text-decoration: none; opacity: 0.86; }
+
+.looking__points {
+  display: grid;
+  gap: 0;
+  padding-top: 14px;
+}
+.looking__points li {
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 17px;
+  line-height: 1.45;
+  letter-spacing: -0.014em;
+}
+.looking__points li:last-child { border-bottom: 1px solid var(--rule); }
+
 /* ---------- Fußzeile ---------- */
 .foot {
   border-top: 1px solid var(--rule);
@@ -581,6 +627,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) {
   .projects { grid-template-columns: 1fr; }
   .roles { grid-template-columns: 1fr; gap: 34px; }
+  .looking { grid-template-columns: 1fr; gap: 40px; }
   .facts { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -645,7 +692,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Druck ---------- */
 @media print {
-  .bar, .seg, .skip { display: none; }
+  .bar, .seg, .skip, .button { display: none; }
   body { font-size: 11pt; color: #000; background: #fff; }
   .band--dark {
     background: #fff;

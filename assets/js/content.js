@@ -30,6 +30,22 @@ window.CV = {
       en: "The most elegant solution is rarely the one that gets *built*. I work on the one that does."
     },
 
+    // Abschlussband. lead ist der Fließtext, points die drei Stichpunkte.
+    looking: {
+      lead: {
+        de: "Ab Januar 2027 in Vollzeit, in München. Mich interessieren Rollen, in denen aus technischen Fragen kommerzielle Entscheidungen werden — Produkt und Strategie, Corporate Development, frühphasiges Investment.",
+        en: "Full-time from January 2027, in Munich. I am drawn to roles where technical questions turn into commercial decisions — product and strategy, corporate development, early-stage investment."
+      },
+      points: [
+        { de: "Felder, in denen die Technik das eigentliche Asset ist: Deep Tech, Energie, Industrie.",
+          en: "Fields where the technology is the actual asset: deep tech, energy, industrials." },
+        { de: "Arbeit, bei der Zahlen erst vergleichbar gemacht werden müssen, bevor jemand entscheiden kann.",
+          en: "Work where the numbers have to be made comparable before anyone can decide." },
+        { de: "Teams, in denen eine Empfehlung begründet und verteidigt wird, nicht nur abgegeben.",
+          en: "Teams where a recommendation gets argued and defended, not just handed over." }
+      ]
+    },
+
     // Porträt im schwarzen Band. src leeren, um es auszublenden.
     portrait: {
       src: "assets/img/lukas-schleicher.webp",
@@ -73,6 +89,9 @@ window.CV = {
     filterAcademic: { de: "Akademisch",      en: "Academic" },
     filterWork:     { de: "Beruflich",       en: "Professional" },
     navEngagement:  { de: "Engagement", en: "Community" },
+    navLooking:     { de: "Was ich suche", en: "What I want" },
+    lookingTitle:   { de: "Was ich suche", en: "What I'm looking for" },
+    lookingCta:     { de: "Schreib mir", en: "Get in touch" },
     engagementTitle: { de: "Engagement & Führung", en: "Leadership & Community" },
     engagementIntro: {
       de: "Wo ich neben Studium und Beruf Verantwortung übernehme — und wie ich in die Münchner Gründerszene hineingewachsen bin.",

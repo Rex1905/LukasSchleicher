@@ -283,6 +283,33 @@
     });
   }
 
+  /* ---------- Abschlussband ---------- */
+
+  function renderLooking() {
+    var section = $('#looking');
+    if (!section) { return; }
+
+    var block = (data.site && data.site.looking) || {};
+    var lead  = t(block.lead);
+    section.hidden = !lead;
+    if (!lead) { return; }
+
+    $('.looking__lead').textContent = lead;
+
+    var cta = $('.looking__cta a');
+    cta.textContent = ui('lookingCta');
+    var mail = (data.site.links || []).filter(function (l) {
+      return l.href && l.href.indexOf('mailto:') === 0;
+    })[0];
+    if (mail) { cta.href = mail.href; }
+
+    var list = $('.looking__points');
+    list.textContent = '';
+    (block.points || []).map(t).filter(Boolean).forEach(function (point) {
+      list.appendChild(el('li', null, point));
+    });
+  }
+
   /* ---------- Eintritts-Sequenz ---------- */
 
   var observer = null;
@@ -338,6 +365,7 @@
     renderTimeline();
     renderProjects();
     renderEngagement();
+    renderLooking();
     observeReveals();
     setPressed($$('[data-lang]'), lang, 'data-lang');
     setPressed($$('[data-filter]'), filter, 'data-filter');
