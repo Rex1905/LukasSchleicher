@@ -495,6 +495,57 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   color: var(--grey);
 }
 
+/* ---------- Engagement ----------
+   Drei Spalten mit roter Oberkante. Bewusst ein eigenes Muster:
+   weder Karte mit Rahmen noch Schiene wie die Timeline. */
+.roles {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px;
+}
+
+.role {
+  padding-top: 22px;
+  border-top: 2px solid var(--red);
+}
+
+.role__period {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+}
+
+.role__org {
+  margin-top: 10px;
+  font-size: clamp(21px, 2.1vw, 26px);
+  line-height: 1.14;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+}
+
+.role__note {
+  margin-top: 5px;
+  font-size: 15px;
+  letter-spacing: -0.012em;
+  color: var(--grey);
+}
+
+.role__task {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+}
+
+.role__text {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--grey);
+}
+
 /* ---------- Fußzeile ---------- */
 .foot {
   border-top: 1px solid var(--rule);
@@ -529,6 +580,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 900px) {
   .projects { grid-template-columns: 1fr; }
+  .roles { grid-template-columns: 1fr; gap: 34px; }
   .facts { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -607,6 +659,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .portrait__img { filter: grayscale(1); }
   .section { padding: 16pt 0; }
   .projects { grid-template-columns: 1fr 1fr; gap: 10pt; }
-  .project, .timeline__item { break-inside: avoid; }
+  .project, .timeline__item, .role { break-inside: avoid; }
+  .roles { gap: 16pt; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }

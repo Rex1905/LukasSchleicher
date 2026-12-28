@@ -253,6 +253,36 @@
     });
   }
 
+  /* ---------- Engagement ---------- */
+
+  function renderEngagement() {
+    var root = $('.roles');
+    if (!root) { return; }
+    root.textContent = '';
+
+    var items = data.engagement || [];
+    $('#engagement').hidden = !items.length;
+
+    items.forEach(function (item) {
+      var li = el('li', 'role');
+      li.setAttribute('data-reveal', '');
+
+      li.appendChild(el('p', 'role__period', t(item.period)));
+      li.appendChild(el('h3', 'role__org', t(item.org)));
+
+      var note = t(item.note);
+      if (note) { li.appendChild(el('p', 'role__note', note)); }
+
+      var role = t(item.role);
+      if (role) { li.appendChild(el('p', 'role__task', role)); }
+
+      var text = t(item.text);
+      if (text) { li.appendChild(el('p', 'role__text', text)); }
+
+      root.appendChild(li);
+    });
+  }
+
   /* ---------- Eintritts-Sequenz ---------- */
 
   var observer = null;
@@ -307,6 +337,7 @@
     renderShell();
     renderTimeline();
     renderProjects();
+    renderEngagement();
     observeReveals();
     setPressed($$('[data-lang]'), lang, 'data-lang');
     setPressed($$('[data-filter]'), filter, 'data-filter');

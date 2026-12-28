@@ -72,6 +72,12 @@ window.CV = {
     filterAll:      { de: "Alle",            en: "All" },
     filterAcademic: { de: "Akademisch",      en: "Academic" },
     filterWork:     { de: "Beruflich",       en: "Professional" },
+    navEngagement:  { de: "Engagement", en: "Community" },
+    engagementTitle: { de: "Engagement & Führung", en: "Leadership & Community" },
+    engagementIntro: {
+      de: "Wo ich neben Studium und Beruf Verantwortung übernehme — und wie ich in die Münchner Gründerszene hineingewachsen bin.",
+      en: "Where I take on responsibility beyond study and work, and how I grew into the Munich founder scene."
+    },
     projectLink:    { de: "Projekt ansehen", en: "View project" },
     contribution:   { de: "Mein Beitrag",    en: "My contribution" },
     outcome:        { de: "Ergebnis",        en: "Outcome" },
@@ -331,6 +337,42 @@ window.CV = {
         "Excel"
       ],
       href: "", linkLabel: { de: "", en: "" }
+    }
+  ],
+
+  /* ----------------------------------------------------------------
+     ENGAGEMENT — nicht chronologisch, sondern nach Gewicht sortiert.
+     ---------------------------------------------------------------- */
+  engagement: [
+    {
+      period: { de: "seit 05/2024", en: "since 05/2024" },
+      org:    { de: "Family Business Club", en: "Family Business Club" },
+      note:   { de: "FamilienUnternehmerTUM, München", en: "FamilienUnternehmerTUM, Munich" },
+      role:   { de: "Partnermanagement", en: "Partner management" },
+      text: {
+        de: "Zehn Partnerschaften mit familien- und eigentümergeführten Unternehmen, darunter Armira und Sixt.",
+        en: "Ten partnerships with family- and owner-led companies, including Armira and Sixt."
+      }
+    },
+    {
+      period: { de: "seit 11/2025", en: "since 11/2025" },
+      org:    { de: "START Munich", en: "START Munich" },
+      note:   { de: "München", en: "Munich" },
+      role:   { de: "Eventmanagement", en: "Event management" },
+      text: {
+        de: "Munich Hacking Legal mit über 100 Teilnehmern mitorganisiert.",
+        en: "Co-organised Munich Hacking Legal with over 100 participants."
+      }
+    },
+    {
+      period: { de: "09/2026 – 11/2026", en: "09/2026 – 11/2026" },
+      org:    { de: "Slush 2026", en: "Slush 2026" },
+      note:   { de: "Helsinki", en: "Helsinki" },
+      role:   { de: "Volunteer Lead, Driver Operations", en: "Volunteer Lead, Driver Operations" },
+      text: {
+        de: "Zehn Fahrer rekrutiert und die Auswahlgespräche selbst geführt.",
+        en: "Recruited ten drivers and ran the interviews myself."
+      }
     }
   ]
 };
