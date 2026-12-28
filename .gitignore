@@ -1,0 +1,4 @@
+# Testaufnahmen und Zwischenergebnisse gehören nicht ins Repository
+shots/
+*.log
+.DS_Store
