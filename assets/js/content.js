@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   content.js — die einzige Datei, die du zum Pflegen der Website
+   content.js: die einzige Datei, die du zum Pflegen der Website
    bearbeiten musst.
 
      site      Name, Rollenzeile, Verfügbarkeit, Kontaktlinks
@@ -24,7 +24,7 @@ window.CV = {
     },
 
     // Leitsatz im schwarzen Band. Das Wort zwischen *Sternchen*
-    // erscheint kursiv und rot — genau eins pro Satz, sonst verpufft es.
+    // erscheint kursiv und rot, genau eins pro Satz, sonst verpufft es.
     quote: {
       de: "Die eleganteste Lösung ist selten die, die *gebaut* wird. Ich arbeite an der, die es wird.",
       en: "The most elegant solution is rarely the one that gets *built*. I work on the one that does."
@@ -33,8 +33,8 @@ window.CV = {
     // Abschlussband. lead ist der Fließtext, points die drei Stichpunkte.
     looking: {
       lead: {
-        de: "Ab Januar 2027 in Vollzeit, in München. Mich interessieren Rollen, in denen aus technischen Fragen kommerzielle Entscheidungen werden — Produkt und Strategie, Corporate Development, frühphasiges Investment.",
-        en: "Full-time from January 2027, in Munich. I am drawn to roles where technical questions turn into commercial decisions — product and strategy, corporate development, early-stage investment."
+        de: "Ab Januar 2027 in Vollzeit, in München. Mich interessieren Rollen, in denen aus technischen Fragen kommerzielle Entscheidungen werden: Produkt und Strategie, Corporate Development, frühphasiges Investment.",
+        en: "Full-time from January 2027, in Munich. I am drawn to roles where technical questions turn into commercial decisions: product and strategy, corporate development, early-stage investment."
       },
       points: [
         { de: "Felder, in denen die Technik das eigentliche Asset ist: Deep Tech, Energie, Industrie.",
@@ -95,7 +95,7 @@ window.CV = {
     lookingCta:     { de: "Schreib mir", en: "Get in touch" },
     engagementTitle: { de: "Engagement & Führung", en: "Leadership & Community" },
     engagementIntro: {
-      de: "Wo ich neben Studium und Beruf Verantwortung übernehme — und wie ich in die Münchner Gründerszene hineingewachsen bin.",
+      de: "Wo ich neben Studium und Beruf Verantwortung übernehme, und wie ich in die Münchner Gründerszene hineingewachsen bin.",
       en: "Where I take on responsibility beyond study and work, and how I grew into the Munich founder scene."
     },
     projectLink:    { de: "Projekt ansehen", en: "View project" },
@@ -108,7 +108,7 @@ window.CV = {
   },
 
   /* ----------------------------------------------------------------
-     WERDEGANG — neueste Station zuerst, sortiert nach Beginn.
+     WERDEGANG: neueste Station zuerst, sortiert nach Beginn.
      to: ""        bedeutet "bis heute"
      current: true markiert eine laufende Station trotz Enddatum
      ---------------------------------------------------------------- */
@@ -120,8 +120,8 @@ window.CV = {
       place: { de: "München", en: "Munich" },
       text:  { de: "", en: "" },
       points: [
-        { de: "Über 100 Early- und Growth-Stage-B2B-Startups nach Geschäftsmodell, Traktion und Skalierbarkeit bewertet und entschieden, welche davon vor Investoren präsentieren — täglich priorisieren unter Zeitdruck, mit einer Begründung, die danach zu vertreten ist.",
-          en: "Assessed 100+ early- and growth-stage B2B startups on business model, traction and scalability and decided which of them went in front of investors — daily prioritisation under time pressure, with reasoning that has to hold up afterwards." },
+        { de: "Über 100 Early- und Growth-Stage-B2B-Startups nach Geschäftsmodell, Traktion und Skalierbarkeit bewertet und entschieden, welche davon vor Investoren präsentieren. Tägliches Priorisieren unter Zeitdruck, mit einer Begründung, die danach zu vertreten ist.",
+          en: "Assessed 100+ early- and growth-stage B2B startups on business model, traction and scalability and decided which of them went in front of investors. Daily prioritisation under time pressure, with reasoning that has to hold up afterwards." },
         { de: "Erster Ansprechpartner für Gründer auf 50 Investorenveranstaltungen; partnergetriebene Formate mit über 1.200 Teilnehmern koordiniert.",
           en: "Primary contact for founders across 50 investor events; coordinated partner-led formats with 1,200+ attendees." },
         { de: "C-Level-Speaker an den Veranstaltungstagen betreut, darunter die CEOs von Allianz und KfW.",
@@ -142,7 +142,7 @@ window.CV = {
       // Modultitel sind Eigennamen und bleiben in beiden Sprachen englisch.
       points: [
         "Global Innovation Strategies",
-        "Consulting for Sustainability — Harnessing Business Models and Innovation",
+        "Consulting for Sustainability: Harnessing Business Models and Innovation",
         "Sport Management and Marketing",
         "Consumer Psychology"
       ]
@@ -158,7 +158,7 @@ window.CV = {
           en: "Built competitive benchmarks and equipment take-rate analyses across four markets and presented them to senior product management." },
         { de: "Die Analysen flossen in Interieur- und Layout-Entscheidungen zur Neuen Klasse ein.",
           en: "The analyses informed interior and layout decisions for the Neue Klasse." },
-        { de: "Fünf Monate auf der Industrieseite des Tisches — gegenüber jedem Startup, das in einen Konzern hinein verkaufen will.",
+        { de: "Fünf Monate auf der Industrieseite des Tisches, gegenüber jedem Startup, das in einen Konzern hinein verkaufen will.",
           en: "Five months on the industrial side of the table, opposite every startup trying to sell into a corporate group." }
       ]
     },
@@ -216,7 +216,7 @@ window.CV = {
   ],
 
   /* ----------------------------------------------------------------
-     PROJEKTE — kind: "academic" oder "work" (steuert den Filter)
+     PROJEKTE: kind: "academic" oder "work" (steuert den Filter)
      ---------------------------------------------------------------- */
   projects: [
     {
@@ -249,7 +249,7 @@ window.CV = {
     },
     {
       kind: "academic",
-      year: "2025 – 2026",
+      year: "2025–2026",
       title: {
         de: "Off-Grid-Elektrifizierung, Puerto Miguel (Peru)",
         en: "Off-Grid Electrification, Puerto Miguel (Peru)"
@@ -289,11 +289,11 @@ window.CV = {
         en: "TUM project course in cooperation with Knorr-Bremse"
       },
       text: {
-        de: "Wie die Industrie Remanufacturing tatsächlich betreibt — und wer daran verdient.",
-        en: "How the industry actually runs remanufacturing — and who earns from it."
+        de: "Wie die Industrie Remanufacturing tatsächlich betreibt, und wer daran verdient.",
+        en: "How the industry actually runs remanufacturing, and who earns from it."
       },
       contribution: {
-        de: "350 Experteninterviews in ganz Europa geführt, unter anderem bei Kearney, Porsche Consulting und Daimler Truck — und aus erster Hand gesehen, wie unterschiedlich dieselbe Frage in Italien, Frankreich und Deutschland beantwortet wird.",
+        de: "350 Experteninterviews in ganz Europa geführt, unter anderem bei Kearney, Porsche Consulting und Daimler Truck. Dabei aus erster Hand gesehen, wie unterschiedlich dieselbe Frage in Italien, Frankreich und Deutschland beantwortet wird.",
         en: "Ran 350 expert interviews across Europe, including Kearney, Porsche Consulting and Daimler Truck, and saw first hand how differently the same question gets answered in Italy, France and Germany."
       },
       outcome: {
@@ -309,7 +309,7 @@ window.CV = {
     },
     {
       kind: "work",
-      year: "2024 – 2025",
+      year: "2024–2025",
       title: {
         de: "Wettbewerbsbenchmarks für die Neue Klasse",
         en: "Competitive benchmarks for the Neue Klasse"
@@ -370,7 +370,7 @@ window.CV = {
   ],
 
   /* ----------------------------------------------------------------
-     FALLSTUDIE — ein Projekt ausführlich. Reihenfolge ist eine echte
+     FALLSTUDIE: ein Projekt ausführlich. Reihenfolge ist eine echte
      Abfolge, deshalb sind die Schritte nummeriert.
      ---------------------------------------------------------------- */
   caseStudy: {
@@ -395,8 +395,8 @@ window.CV = {
       {
         head: { de: "Warum das schwer ist", en: "Why that is hard" },
         text: {
-          de: "Firmennamen in Patentregistern stimmen fast nie mit denen in Finanzierungsdaten überein. Rechtsformen, Umbenennungen, Tochtergesellschaften, Schreibweisen über mehrere Länder hinweg — die Zuordnung ist nicht der Nebenschauplatz, sondern die eigentliche Arbeit.",
-          en: "Company names in patent registers almost never match the ones in funding data. Legal forms, renamings, subsidiaries, spellings across several countries — the attribution is not a side quest, it is the work."
+          de: "Firmennamen in Patentregistern stimmen fast nie mit denen in Finanzierungsdaten überein. Rechtsformen, Umbenennungen, Tochtergesellschaften und Schreibweisen über mehrere Länder hinweg machen die Zuordnung zur eigentlichen Arbeit, nicht zum Nebenschauplatz.",
+          en: "Company names in patent registers almost never match the ones in funding data. Legal forms, renamings, subsidiaries and spellings across several countries make the attribution the actual work, not a side quest."
         }
       },
       {
@@ -409,15 +409,15 @@ window.CV = {
       {
         head: { de: "Was dabei herauskommt", en: "What it produces" },
         text: {
-          de: "Kein Datensatz, sondern ein Werkzeug: ein Forschungssignal, übersetzt in eine gerankte Liste von Unternehmen. Dieselbe Logik taugt zum Sourcing — welche forschungsstarken Firmen fallen auf, bevor sie in der Finanzierungspresse auftauchen.",
-          en: "Not a dataset but a tool: a research signal turned into a ranked list of companies. The same logic serves sourcing — which research-heavy companies stand out before they show up in the funding press."
+          de: "Kein Datensatz, sondern ein Werkzeug: ein Forschungssignal, übersetzt in eine gerankte Liste von Unternehmen. Dieselbe Logik taugt zum Sourcing: Welche forschungsstarken Firmen fallen auf, bevor sie in der Finanzierungspresse auftauchen?",
+          en: "Not a dataset but a tool: a research signal turned into a ranked list of companies. The same logic serves sourcing: which research-heavy companies stand out before they show up in the funding press?"
         }
       }
     ]
   },
 
   /* ----------------------------------------------------------------
-     ENGAGEMENT — nicht chronologisch, sondern nach Gewicht sortiert.
+     ENGAGEMENT: nicht chronologisch, sondern nach Gewicht sortiert.
      ---------------------------------------------------------------- */
   engagement: [
     {
@@ -441,7 +441,7 @@ window.CV = {
       }
     },
     {
-      period: { de: "09/2026 – 11/2026", en: "09/2026 – 11/2026" },
+      period: { de: "09/2026–11/2026", en: "09/2026–11/2026" },
       org:    { de: "Slush 2026", en: "Slush 2026" },
       note:   { de: "Helsinki", en: "Helsinki" },
       role:   { de: "Volunteer Lead, Driver Operations", en: "Volunteer Lead, Driver Operations" },

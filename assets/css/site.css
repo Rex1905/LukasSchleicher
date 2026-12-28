@@ -1,5 +1,5 @@
 /* ==================================================================
-   Lukas Schleicher — persönliche Website
+   Lukas Schleicher, persönliche Website
    Drei Farben: Schwarz, Weiß, Rot. Der Rhythmus entsteht aus dem
    Wechsel weißer und schwarzer Bänder; Rot ist knapp dosiert und
    markiert nur, was zählt.
@@ -253,8 +253,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   letter-spacing: -0.028em;
 }
 
-/* Porträt. Graustufen, damit das Bild die drei Farben nicht sprengt —
-   für Farbe die filter-Zeile entfernen. */
+/* Porträt. Graustufen, damit das Bild die drei Farben nicht sprengt.
+   Für Farbe die filter-Zeile entfernen. */
 .portrait { margin: 0; }
 
 .portrait__img {
@@ -744,7 +744,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .timeline { margin-top: 44px; }
 
   /* Jahreszahl rutscht über den Text. Damit die Schiene durchläuft,
-     tragen Jahreszahl und Textblock je eine Haarlinie — sie stoßen
+     tragen Jahreszahl und Textblock je eine Haarlinie, sie stoßen
      senkrecht aneinander und ergeben eine fortlaufende Linie. */
   .timeline__item { grid-template-columns: 1fr; column-gap: 0; }
   .timeline__period {

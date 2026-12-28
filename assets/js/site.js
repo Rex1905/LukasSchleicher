@@ -1,5 +1,5 @@
 /* ==================================================================
-   site.js — baut die Seite aus content.js auf.
+   site.js: baut die Seite aus content.js auf.
    Normalerweise musst du hier nichts aendern.
    ================================================================== */
 (function () {
@@ -92,7 +92,7 @@
 
     document.title = name;
     var desc = $('meta[name="description"]');
-    if (desc && roleText) { desc.setAttribute('content', name + ' — ' + roleText); }
+    if (desc && roleText) { desc.setAttribute('content', name + '. ' + roleText); }
 
     var quote = $('.quote__text');
     var quoteText = t(site.quote);
