@@ -33,8 +33,8 @@ window.CV = {
     // Abschlussband. lead ist der Fließtext, points die drei Stichpunkte.
     looking: {
       lead: {
-        de: "Ab Januar 2027 in Vollzeit, in München. Mich interessieren Rollen, in denen aus technischen Fragen kommerzielle Entscheidungen werden: Produkt und Strategie, Corporate Development, frühphasiges Investment.",
-        en: "Full-time from January 2027, in Munich. I am drawn to roles where technical questions turn into commercial decisions: product and strategy, corporate development, early-stage investment."
+        de: "Ab März 2027 in Vollzeit, in München. Mich interessieren Rollen, in denen aus technischen Fragen kommerzielle Entscheidungen werden: Produkt und Strategie, Corporate Development, frühphasiges Investment.",
+        en: "Full-time from March 2027, in Munich. I am drawn to roles where technical questions turn into commercial decisions: product and strategy, corporate development, early-stage investment."
       },
       points: [
         { de: "Felder, in denen die Technik das eigentliche Asset ist: Deep Tech, Energie, Industrie.",
@@ -55,9 +55,9 @@ window.CV = {
     // Faktenzeile unter dem Namen: was ein Leser zuerst sucht.
     facts: [
       { lead: { de: "München", en: "Munich" },
-        detail: { de: "Vollzeit ab Januar 2027", en: "Full-time from January 2027" } },
+        detail: { de: "Vollzeit ab März 2027", en: "Full-time from March 2027" } },
       { lead: { de: "TU München", en: "TU Munich" },
-        detail: { de: "M.Sc. Management & Technology, 03/2027", en: "M.Sc. Management & Technology, 03/2027" } },
+        detail: { de: "M.Sc. Management & Technology, Abschluss 03/2027", en: "M.Sc. Management & Technology, completing 03/2027" } },
       { lead: { de: "Deutsch & Englisch", en: "German & English" },
         detail: { de: "Muttersprache, verhandlungssicher", en: "Native, fluent" } },
       { lead: { de: "Produkt & Strategie", en: "Product & strategy" },
