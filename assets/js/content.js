@@ -90,6 +90,7 @@ window.CV = {
     filterWork:     { de: "Beruflich",       en: "Professional" },
     navEngagement:  { de: "Engagement", en: "Community" },
     navLooking:     { de: "Was ich suche", en: "What I want" },
+    caseEyebrow:    { de: "Im Detail", en: "In depth" },
     lookingTitle:   { de: "Was ich suche", en: "What I'm looking for" },
     lookingCta:     { de: "Schreib mir", en: "Get in touch" },
     engagementTitle: { de: "Engagement & Führung", en: "Leadership & Community" },
@@ -358,6 +359,53 @@ window.CV = {
       href: "", linkLabel: { de: "", en: "" }
     }
   ],
+
+  /* ----------------------------------------------------------------
+     FALLSTUDIE — ein Projekt ausführlich. Reihenfolge ist eine echte
+     Abfolge, deshalb sind die Schritte nummeriert.
+     ---------------------------------------------------------------- */
+  caseStudy: {
+    title:   { de: "PatentLens", en: "PatentLens" },
+    context: {
+      de: "Masterarbeit, TU München, Februar bis August 2026. Ende zu Ende in Python gebaut.",
+      en: "Master’s thesis, TU Munich, February to August 2026. Built end to end in Python."
+    },
+    figure:  "98 %",
+    caption: {
+      de: "Trefferquote bei der Zuordnung europäischer Patente zu den haltenden Startups.",
+      en: "Matching confidence attributing European patents to the startups holding them."
+    },
+    steps: [
+      {
+        head: { de: "Die Frage", en: "The question" },
+        text: {
+          de: "Wie wirkt sich ein Patentportfolio darauf aus, wie viel Kapital ein Unternehmen in der Frühphase aufnimmt? Die Vermutung ist naheliegend, nachweisen lässt sie sich nur, wenn Patente und Finanzierungsrunden demselben Unternehmen zugeordnet sind.",
+          en: "How does a patent portfolio affect how much capital a company raises at the early stage? The hunch is obvious; proving it requires patents and funding rounds to be attached to the same company."
+        }
+      },
+      {
+        head: { de: "Warum das schwer ist", en: "Why that is hard" },
+        text: {
+          de: "Firmennamen in Patentregistern stimmen fast nie mit denen in Finanzierungsdaten überein. Rechtsformen, Umbenennungen, Tochtergesellschaften, Schreibweisen über mehrere Länder hinweg — die Zuordnung ist nicht der Nebenschauplatz, sondern die eigentliche Arbeit.",
+          en: "Company names in patent registers almost never match the ones in funding data. Legal forms, renamings, subsidiaries, spellings across several countries — the attribution is not a side quest, it is the work."
+        }
+      },
+      {
+        head: { de: "Wie ich vorgegangen bin", en: "How I went about it" },
+        text: {
+          de: "Sechs Monate Pipeline-Arbeit in Python: heterogene Quellen aus mehreren Ländern auf eine Basis bringen, auf der eine Kennzahl überall dasselbe bedeutet. Dahinter stehen zehntausende Einzelfallentscheidungen, für die ich jeweils geradestehen musste.",
+          en: "Six months of pipeline work in Python: bringing heterogeneous sources from several countries onto a basis where one metric means the same thing everywhere. Behind it sit tens of thousands of individual judgement calls I had to stand behind."
+        }
+      },
+      {
+        head: { de: "Was dabei herauskommt", en: "What it produces" },
+        text: {
+          de: "Kein Datensatz, sondern ein Werkzeug: ein Forschungssignal, übersetzt in eine gerankte Liste von Unternehmen. Dieselbe Logik taugt zum Sourcing — welche forschungsstarken Firmen fallen auf, bevor sie in der Finanzierungspresse auftauchen.",
+          en: "Not a dataset but a tool: a research signal turned into a ranked list of companies. The same logic serves sourcing — which research-heavy companies stand out before they show up in the funding press."
+        }
+      }
+    ]
+  },
 
   /* ----------------------------------------------------------------
      ENGAGEMENT — nicht chronologisch, sondern nach Gewicht sortiert.

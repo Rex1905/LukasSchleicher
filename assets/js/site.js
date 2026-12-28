@@ -283,6 +283,36 @@
     });
   }
 
+  /* ---------- Fallstudie ---------- */
+
+  function renderCase() {
+    var section = $('#case');
+    if (!section) { return; }
+
+    var cs = data.caseStudy || {};
+    var title = t(cs.title);
+    section.hidden = !title;
+    if (!title) { return; }
+
+    $('#case-title').textContent = title;
+    $('.case__context').textContent = t(cs.context);
+    $('.case__number').textContent = cs.figure || '';
+    $('.case__caption').textContent = t(cs.caption);
+    $('.case__figure').hidden = !cs.figure;
+
+    var list = $('.case__steps');
+    list.textContent = '';
+    (cs.steps || []).forEach(function (step) {
+      var head = t(step.head);
+      if (!head) { return; }
+      var li = el('li', 'case__step');
+      li.setAttribute('data-reveal', '');
+      li.appendChild(el('h3', 'case__head', head));
+      li.appendChild(el('p', 'case__text', t(step.text)));
+      list.appendChild(li);
+    });
+  }
+
   /* ---------- Abschlussband ---------- */
 
   function renderLooking() {
@@ -364,6 +394,7 @@
     renderShell();
     renderTimeline();
     renderProjects();
+    renderCase();
     renderEngagement();
     renderLooking();
     observeReveals();

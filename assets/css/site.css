@@ -495,6 +495,98 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   color: var(--grey);
 }
 
+/* ---------- Fallstudie ----------
+   Ein Projekt ausführlich. Die Schritte sind nummeriert, weil sie
+   eine echte Abfolge bilden: Frage, Hindernis, Vorgehen, Ergebnis. */
+.case__eyebrow {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--red);
+}
+
+#case .section__title { margin-top: 12px; }
+
+.case__context {
+  margin-top: 12px;
+  max-width: 34em;
+  font-size: 19px;
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+  color: var(--grey);
+}
+
+.case__body {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 72px;
+  align-items: start;
+}
+
+.case__steps {
+  counter-reset: schritt;
+  display: grid;
+  gap: 0;
+}
+
+.case__step {
+  counter-increment: schritt;
+  position: relative;
+  padding: 26px 0 26px 56px;
+  border-top: 1px solid var(--rule);
+}
+.case__step:last-child { border-bottom: 1px solid var(--rule); }
+
+.case__step::before {
+  content: counter(schritt, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 28px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.case__head {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+}
+
+.case__text {
+  margin-top: 8px;
+  max-width: 34em;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+/* Die einzige große Zahl der Seite. */
+.case__figure {
+  position: sticky;
+  top: 108px;
+  padding-top: 26px;
+  border-top: 2px solid var(--red);
+}
+
+.case__number {
+  font-size: clamp(56px, 7vw, 84px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.case__caption {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--grey);
+}
+
 /* ---------- Engagement ----------
    Drei Spalten mit roter Oberkante. Bewusst ein eigenes Muster:
    weder Karte mit Rahmen noch Schiene wie die Timeline. */
@@ -628,6 +720,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .projects { grid-template-columns: 1fr; }
   .roles { grid-template-columns: 1fr; gap: 34px; }
   .looking { grid-template-columns: 1fr; gap: 40px; }
+  .case__body { grid-template-columns: 1fr; gap: 44px; }
+  .case__figure { position: static; }
   .facts { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -706,7 +800,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .portrait__img { filter: grayscale(1); }
   .section { padding: 16pt 0; }
   .projects { grid-template-columns: 1fr 1fr; gap: 10pt; }
-  .project, .timeline__item, .role { break-inside: avoid; }
+  .project, .timeline__item, .role, .case__step { break-inside: avoid; }
+  .case__body { grid-template-columns: 1fr; gap: 12pt; }
+  .case__figure { position: static; }
   .roles { gap: 16pt; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
