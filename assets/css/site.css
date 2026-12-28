@@ -330,11 +330,15 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   background: var(--rule);
 }
 
+/* z-index, weil der Stummel beim letzten Eintrag ein ::after ist und
+   damit nach dem ::before gezeichnet wird. Ohne das liegt die graue
+   Linie über dem Punkt und schneidet ihn mittig durch. */
 .timeline__body::before {
   content: "";
   position: absolute;
   left: -4px;
   top: 12px;
+  z-index: 1;
   width: 7px;
   height: 7px;
   background: var(--rule);
@@ -754,6 +758,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     position: absolute;
     left: -4px;
     top: 7px;
+    z-index: 1;
     width: 7px;
     height: 7px;
     background: var(--rule);
