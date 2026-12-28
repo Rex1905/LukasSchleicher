@@ -141,6 +141,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   color: var(--red);
   font-size: 15px;
   letter-spacing: -0.014em;
+  /* Ohne das bricht ein zweiteiliger Eintrag wie "Was ich suche"
+     mitten im Namen um und macht die Kopfzeile zweizeilig. */
+  white-space: nowrap;
 }
 .bar__links a:hover {
   text-decoration: none;
@@ -720,6 +723,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .quote__inner { grid-template-columns: 1fr 250px; gap: 48px; }
 }
 
+/* Vier Navigationseinträge brauchen ab hier weniger Luft. */
+@media (max-width: 1000px) {
+  .bar__inner { gap: 20px; }
+  .bar__links { gap: 20px; }
+  .bar__links a { font-size: 14px; }
+}
+
 @media (max-width: 900px) {
   .projects { grid-template-columns: 1fr; }
   .roles { grid-template-columns: 1fr; gap: 34px; }
@@ -776,7 +786,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .project { padding: 28px 24px; }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 680px) {
   .bar__links { display: none; }
   .facts { grid-template-columns: 1fr; gap: 14px; }
 }
