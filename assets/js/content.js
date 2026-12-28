@@ -135,8 +135,17 @@ window.CV = {
       role:  { de: "TUM SOMexchange (Erasmus)", en: "TUM SOMexchange (Erasmus)" },
       org:   { de: "Copenhagen Business School", en: "Copenhagen Business School" },
       place: { de: "Kopenhagen", en: "Copenhagen" },
-      text:  { de: "Notendurchschnitt 1,1.", en: "Grade average 1.1." },
-      points: []
+      text:  {
+        de: "Vier Module, 30 ECTS, Notendurchschnitt 1,1.",
+        en: "Four modules, 30 ECTS, grade average 1.1."
+      },
+      // Modultitel sind Eigennamen und bleiben in beiden Sprachen englisch.
+      points: [
+        "Global Innovation Strategies",
+        "Consulting for Sustainability — Harnessing Business Models and Innovation",
+        "Sport Management and Marketing",
+        "Consumer Psychology"
+      ]
     },
     {
       from: "09/2024", to: "01/2025",
