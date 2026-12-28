@@ -46,6 +46,13 @@ window.CV = {
       ]
     },
 
+    // Downloads im Abschlussband. Dateien liegen unter assets/files/.
+    // Eintrag entfernen, dann verschwindet der Knopf.
+    downloads: [
+      { label: { de: "Lebenslauf als PDF", en: "CV as PDF" },
+        href: "assets/files/Lebenslauf_Lukas_Schleicher.pdf" }
+    ],
+
     // Porträt im schwarzen Band. src leeren, um es auszublenden.
     portrait: {
       src: "assets/img/lukas-schleicher.webp",
@@ -226,7 +233,7 @@ window.CV = {
         de: "PatentLens: Innovationssignale und Frühphasenfinanzierung",
         en: "PatentLens: Innovation Signals and Early-Stage Funding"
       },
-      context: { de: "Masterarbeit, TU München", en: "Master’s thesis, TU Munich" },
+      context: { de: "Eigenes Werkzeug, TU München", en: "A tool of my own, TU Munich" },
       text: {
         de: "Wie wirkt sich ein Patentportfolio darauf aus, wie viel Kapital ein Unternehmen in der Frühphase aufnimmt? Die Zuordnung ist dabei der schwierige Teil: Firmennamen in Patentregistern stimmen fast nie mit denen in Finanzierungsdaten überein.",
         en: "How does a patent portfolio affect how much capital a company raises at the early stage? The attribution is the hard part: company names in patent registers almost never match the ones in funding data."
@@ -236,13 +243,13 @@ window.CV = {
         en: "Built the pipeline end to end in Python. Six months went into standing behind tens of thousands of judgement calls, bringing heterogeneous sources from several countries onto a basis where one metric means the same thing everywhere."
       },
       outcome: {
-        de: "Rund 98 % Trefferquote bei der Zuordnung europäischer Patente zu den haltenden Startups. Am Ende steht ein Forschungssignal, übersetzt in eine gerankte Liste von Unternehmen.",
-        en: "Roughly 98% matching confidence attributing European patents to the startups holding them. What it produces is a research signal turned into a ranked list of companies."
+        de: "Rund 98 % Trefferquote bei der Zuordnung europäischer Patente zu den haltenden Startups. Für eine belastbare Aussage in der Masterarbeit war das zu ungenau, deshalb ist das Werkzeug dort nicht eingeflossen.",
+        en: "Roughly 98% matching confidence attributing European patents to the startups holding them. Too imprecise to carry a claim in the thesis, so the tool never went into it."
       },
       tags: [
         "Python",
+        "EPO API",
         { de: "Datenpipeline", en: "Data pipeline" },
-        { de: "Patentdaten", en: "Patent data" },
         "Venture Capital"
       ],
       href: "", linkLabel: { de: "", en: "" }
@@ -376,13 +383,13 @@ window.CV = {
   caseStudy: {
     title:   { de: "PatentLens", en: "PatentLens" },
     context: {
-      de: "Masterarbeit, TU München, Februar bis August 2026. Ende zu Ende in Python gebaut.",
-      en: "Master’s thesis, TU Munich, February to August 2026. Built end to end in Python."
+      de: "Eigenes Python-Werkzeug, entstanden rund um meine Masterarbeit an der TU München. Arbeitet gegen die offene Schnittstelle des Europäischen Patentamts.",
+      en: "A Python tool of my own, built around my master’s thesis at TU Munich. Works against the European Patent Office’s open API."
     },
     figure:  "98 %",
     caption: {
-      de: "Trefferquote bei der Zuordnung europäischer Patente zu den haltenden Startups.",
-      en: "Matching confidence attributing European patents to the startups holding them."
+      de: "Trefferquote bei der Zuordnung europäischer Patente zu den haltenden Startups. Für eine belastbare Aussage zu wenig.",
+      en: "Matching confidence attributing European patents to the startups holding them. Not enough to carry a claim."
     },
     steps: [
       {
@@ -402,8 +409,8 @@ window.CV = {
       {
         head: { de: "Wie ich vorgegangen bin", en: "How I went about it" },
         text: {
-          de: "Sechs Monate Pipeline-Arbeit in Python: heterogene Quellen aus mehreren Ländern auf eine Basis bringen, auf der eine Kennzahl überall dasselbe bedeutet. Dahinter stehen zehntausende Einzelfallentscheidungen, für die ich jeweils geradestehen musste.",
-          en: "Six months of pipeline work in Python: bringing heterogeneous sources from several countries onto a basis where one metric means the same thing everywhere. Behind it sit tens of thousands of individual judgement calls I had to stand behind."
+          de: "Ein Python-Skript gegen die EPO-Schnittstelle, das heterogene Quellen aus mehreren Ländern auf eine Basis bringt, auf der eine Kennzahl überall dasselbe bedeutet. Dahinter stehen zehntausende Einzelfallentscheidungen, für die ich jeweils geradestehen musste.",
+          en: "A Python script against the EPO API that brings heterogeneous sources from several countries onto a basis where one metric means the same thing everywhere. Behind it sit tens of thousands of individual judgement calls I had to stand behind."
         }
       },
       {
@@ -411,6 +418,13 @@ window.CV = {
         text: {
           de: "Kein Datensatz, sondern ein Werkzeug: ein Forschungssignal, übersetzt in eine gerankte Liste von Unternehmen. Dieselbe Logik taugt zum Sourcing: Welche forschungsstarken Firmen fallen auf, bevor sie in der Finanzierungspresse auftauchen?",
           en: "Not a dataset but a tool: a research signal turned into a ranked list of companies. The same logic serves sourcing: which research-heavy companies stand out before they show up in the funding press?"
+        }
+      },
+      {
+        head: { de: "Warum es nicht in die Arbeit einging", en: "Why it never went into the thesis" },
+        text: {
+          de: "98 % klingen gut, tragen aber keine wissenschaftliche Aussage. Bei zwei von hundert Unternehmen stimmt die Zuordnung womöglich nicht, und genau daran hätte das Ergebnis gehangen. Die Zeit, die Quote weiter zu heben, hatte ich nicht. Also habe ich das Werkzeug nicht verwendet. Laufen tut es trotzdem.",
+          en: "98% sounds good but carries no scientific claim. For two companies in a hundred the attribution may be wrong, and the result would have rested on exactly those. I did not have the time to push the rate higher, so I did not use the tool. It still runs."
         }
       }
     ]

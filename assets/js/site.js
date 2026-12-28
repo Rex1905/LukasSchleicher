@@ -333,6 +333,18 @@
     })[0];
     if (mail) { cta.href = mail.href; }
 
+    // Downloads neben dem Handlungsaufruf. Ohne Einträge bleibt es leer.
+    var files = $('.looking__files');
+    files.textContent = '';
+    (data.site.downloads || []).forEach(function (datei) {
+      var label = t(datei.label);
+      if (!label || !datei.href) { return; }
+      var a = el('a', 'button button--leise', label);
+      a.href = datei.href;
+      a.setAttribute('download', '');
+      files.appendChild(a);
+    });
+
     var list = $('.looking__points');
     list.textContent = '';
     (block.points || []).map(t).filter(Boolean).forEach(function (point) {

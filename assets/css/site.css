@@ -662,7 +662,15 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   color: var(--grey);
 }
 
-.looking__cta { margin-top: 32px; }
+.looking__cta {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.looking__files { display: contents; }
 
 /* Einziger echter Handlungsaufruf der Seite. */
 .button {
@@ -676,6 +684,15 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   border-radius: 999px;
 }
 .button:hover { text-decoration: none; opacity: 0.86; }
+
+/* Zweitrangig: gleiche Form, nur als Kontur. */
+.button--leise {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  padding: 13px 27px;
+}
+.button--leise:hover { opacity: 1; border-color: var(--red); color: var(--red); }
 
 .looking__points {
   display: grid;
