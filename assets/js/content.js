@@ -182,6 +182,18 @@ window.CV = {
       points: []
     },
     {
+      from: "2018", to: "", current: false,
+      group: "education",
+      role:  { de: "Abitur", en: "Abitur" },
+      org:   { de: "Anne-Frank-Gymnasium", en: "Anne-Frank-Gymnasium" },
+      place: { de: "Aachen", en: "Aachen" },
+      text:  {
+        de: "Notendurchschnitt 1,4. Leistungskurse Englisch und Geographie.",
+        en: "German university entrance qualification, final grade 1.4 on a scale where 1.0 is best. Advanced courses in English and Geography."
+      },
+      points: []
+    },
+    {
       from: "07/2025", to: "10/2025",
       group: "work",
       role:  { de: "Product Manager", en: "Product Manager" },
