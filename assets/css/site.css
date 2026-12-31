@@ -65,7 +65,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { max-width: 100%; display: block; }
 
@@ -296,7 +296,21 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- Timeline ----------
    Durchgehende Haarlinien-Schiene; gerechtfertigt, weil der
    Werdegang wirklich eine Sequenz ist. */
-.timeline { margin-top: 60px; }
+.timeline { margin-top: 56px; }
+
+/* Überschrift je Gruppe. Die rote Linie darüber trennt die beiden
+   Blöcke deutlicher, als Abstand allein es könnte. */
+.timeline__group {
+  padding-top: 20px;
+  border-top: 2px solid var(--red);
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 650;
+  letter-spacing: -0.022em;
+}
+
+.timeline__list { margin-top: 36px; }
+.timeline__group + .timeline__list { margin-bottom: 64px; }
+.timeline__list:last-child { margin-bottom: 0; }
 
 .timeline__item {
   display: grid;

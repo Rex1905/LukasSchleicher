@@ -150,6 +150,19 @@
     var root = $('.timeline');
     root.textContent = '';
 
+    // Je Gruppe eine eigene Liste: so beginnt und endet die Schiene
+    // pro Gruppe, ohne Sonderregeln im Stylesheet.
+    var listen = {};
+    function listeFuer(gruppe) {
+      if (listen[gruppe]) { return listen[gruppe]; }
+      var titel = ui(gruppe === 'work' ? 'groupWork' : 'groupEducation');
+      if (titel) { root.appendChild(el('h3', 'timeline__group', titel)); }
+      var ol = el('ol', 'timeline__list');
+      root.appendChild(ol);
+      listen[gruppe] = ol;
+      return ol;
+    }
+
     (data.timeline || []).forEach(function (item) {
       // current: true markiert eine laufende Station, die trotzdem ein
       // geplantes Enddatum hat (z.B. ein Studium mit Abschlusstermin).
@@ -168,7 +181,7 @@
 
       var body = el('div', 'timeline__body');
 
-      body.appendChild(el('h3', 'timeline__role', t(item.role)));
+      body.appendChild(el('h4', 'timeline__role', t(item.role)));
 
       var orgText = [t(item.org), t(item.place)].filter(Boolean).join(', ');
       if (orgText) { body.appendChild(el('p', 'timeline__org', orgText)); }
@@ -184,7 +197,7 @@
       }
 
       li.appendChild(body);
-      root.appendChild(li);
+      listeFuer(item.group || 'education').appendChild(li);
     });
   }
 

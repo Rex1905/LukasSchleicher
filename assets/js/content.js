@@ -83,9 +83,11 @@ window.CV = {
     navCareer:    { de: "Werdegang", en: "Career" },
     navProjects:  { de: "Projekte",  en: "Projects" },
     careerTitle:  { de: "Werdegang", en: "Career" },
+    groupEducation: { de: "Ausbildung", en: "Education" },
+    groupWork:      { de: "Berufserfahrung", en: "Professional experience" },
     careerIntro:  {
-      de: "Ausbildung und berufliche Stationen, chronologisch von heute rückwärts.",
-      en: "Education and professional roles, from today backwards."
+      de: "Zuerst die akademischen, dann die beruflichen Stationen. Innerhalb beider Gruppen von heute rückwärts.",
+      en: "Education first, then professional roles. Within each group, from today backwards."
     },
     projectsTitle: { de: "Projekte", en: "Projects" },
     projectsIntro: {
@@ -121,24 +123,8 @@ window.CV = {
      ---------------------------------------------------------------- */
   timeline: [
     {
-      from: "07/2025", to: "10/2025",
-      role:  { de: "Product Manager", en: "Product Manager" },
-      org:   { de: "Bits and Pretzels GmbH", en: "Bits and Pretzels GmbH" },
-      place: { de: "München", en: "Munich" },
-      text:  { de: "", en: "" },
-      points: [
-        { de: "Über 100 Early- und Growth-Stage-B2B-Startups nach Geschäftsmodell, Traktion und Skalierbarkeit bewertet und entschieden, welche davon vor Investoren präsentieren. Tägliches Priorisieren unter Zeitdruck, mit einer Begründung, die danach zu vertreten ist.",
-          en: "Assessed 100+ early- and growth-stage B2B startups on business model, traction and scalability and decided which of them went in front of investors. Daily prioritisation under time pressure, with reasoning that has to hold up afterwards." },
-        { de: "Erster Ansprechpartner für Gründer auf 50 Investorenveranstaltungen; partnergetriebene Formate mit über 1.200 Teilnehmern koordiniert.",
-          en: "Primary contact for founders across 50 investor events; coordinated partner-led formats with 1,200+ attendees." },
-        { de: "C-Level-Speaker an den Veranstaltungstagen betreut, darunter die CEOs von Allianz und KfW.",
-          en: "Supported C-level speakers on event days, including the CEOs of Allianz and KfW." },
-        { de: "Das Screening war dabei die leichtere Hälfte. Gründer beschreiben präzise, was sie gebaut haben, und benennen ungern, was ihnen fehlt. Nützlich wird das Gespräch erst, wenn diese Lücke sichtbar ist.",
-          en: "Screening was the easier half. Founders describe what they have built accurately and name what they are missing badly; the conversation only becomes useful once that gap shows itself." }
-      ]
-    },
-    {
       from: "01/2025", to: "07/2025",
+      group: "education",
       role:  { de: "TUM SOMexchange (Erasmus)", en: "TUM SOMexchange (Erasmus)" },
       org:   { de: "Copenhagen Business School", en: "Copenhagen Business School" },
       place: { de: "Kopenhagen", en: "Copenhagen" },
@@ -155,22 +141,8 @@ window.CV = {
       ]
     },
     {
-      from: "09/2024", to: "01/2025",
-      role:  { de: "Strategisches Produktmanagement", en: "Strategic Product Management" },
-      org:   { de: "BMW AG", en: "BMW AG" },
-      place: { de: "München", en: "Munich" },
-      text:  { de: "", en: "" },
-      points: [
-        { de: "Wettbewerbsbenchmarks und Ausstattungs-Take-Rate-Analysen über vier Märkte hinweg erstellt und dem Senior Product Management vorgelegt.",
-          en: "Built competitive benchmarks and equipment take-rate analyses across four markets and presented them to senior product management." },
-        { de: "Die Analysen flossen in Interieur- und Layout-Entscheidungen zur Neuen Klasse ein.",
-          en: "The analyses informed interior and layout decisions for the Neue Klasse." },
-        { de: "Fünf Monate auf der Industrieseite des Tisches, gegenüber jedem Startup, das in einen Konzern hinein verkaufen will.",
-          en: "Five months on the industrial side of the table, opposite every startup trying to sell into a corporate group." }
-      ]
-    },
-    {
       from: "10/2023", to: "03/2027", current: true,
+      group: "education",
       role:  { de: "M.Sc. Management and Technology", en: "M.Sc. in Management and Technology" },
       org:   { de: "Technische Universität München", en: "Technical University of Munich" },
       place: { de: "München", en: "Munich" },
@@ -182,6 +154,7 @@ window.CV = {
     },
     {
       from: "09/2022", to: "01/2023",
+      group: "education",
       role:  { de: "Auslandssemester", en: "Exchange semester" },
       // Ort weggelassen: steckt bereits im Namen der Hochschule.
       org:   { de: "University of California, Irvine", en: "University of California, Irvine" },
@@ -201,6 +174,7 @@ window.CV = {
     },
     {
       from: "09/2019", to: "08/2023",
+      group: "education",
       role:  { de: "B.Sc. Betriebswirtschaftslehre", en: "B.Sc. in Business Administration" },
       org:   { de: "FH Aachen", en: "University of Applied Sciences Aachen" },
       place: { de: "Aachen", en: "Aachen" },
@@ -208,7 +182,42 @@ window.CV = {
       points: []
     },
     {
+      from: "07/2025", to: "10/2025",
+      group: "work",
+      role:  { de: "Product Manager", en: "Product Manager" },
+      org:   { de: "Bits and Pretzels GmbH", en: "Bits and Pretzels GmbH" },
+      place: { de: "München", en: "Munich" },
+      text:  { de: "", en: "" },
+      points: [
+        { de: "Über 100 Early- und Growth-Stage-B2B-Startups nach Geschäftsmodell, Traktion und Skalierbarkeit bewertet und entschieden, welche davon vor Investoren präsentieren. Tägliches Priorisieren unter Zeitdruck, mit einer Begründung, die danach zu vertreten ist.",
+          en: "Assessed 100+ early- and growth-stage B2B startups on business model, traction and scalability and decided which of them went in front of investors. Daily prioritisation under time pressure, with reasoning that has to hold up afterwards." },
+        { de: "Erster Ansprechpartner für Gründer auf 50 Investorenveranstaltungen; partnergetriebene Formate mit über 1.200 Teilnehmern koordiniert.",
+          en: "Primary contact for founders across 50 investor events; coordinated partner-led formats with 1,200+ attendees." },
+        { de: "C-Level-Speaker an den Veranstaltungstagen betreut, darunter die CEOs von Allianz und KfW.",
+          en: "Supported C-level speakers on event days, including the CEOs of Allianz and KfW." },
+        { de: "Das Screening war dabei die leichtere Hälfte. Gründer beschreiben präzise, was sie gebaut haben, und benennen ungern, was ihnen fehlt. Nützlich wird das Gespräch erst, wenn diese Lücke sichtbar ist.",
+          en: "Screening was the easier half. Founders describe what they have built accurately and name what they are missing badly; the conversation only becomes useful once that gap shows itself." }
+      ]
+    },
+    {
+      from: "09/2024", to: "01/2025",
+      group: "work",
+      role:  { de: "Strategisches Produktmanagement", en: "Strategic Product Management" },
+      org:   { de: "BMW AG", en: "BMW AG" },
+      place: { de: "München", en: "Munich" },
+      text:  { de: "", en: "" },
+      points: [
+        { de: "Wettbewerbsbenchmarks und Ausstattungs-Take-Rate-Analysen über vier Märkte hinweg erstellt und dem Senior Product Management vorgelegt.",
+          en: "Built competitive benchmarks and equipment take-rate analyses across four markets and presented them to senior product management." },
+        { de: "Die Analysen flossen in Interieur- und Layout-Entscheidungen zur Neuen Klasse ein.",
+          en: "The analyses informed interior and layout decisions for the Neue Klasse." },
+        { de: "Fünf Monate auf der Industrieseite des Tisches, gegenüber jedem Startup, das in einen Konzern hinein verkaufen will.",
+          en: "Five months on the industrial side of the table, opposite every startup trying to sell into a corporate group." }
+      ]
+    },
+    {
       from: "05/2017", to: "",
+      group: "work",
       role:  { de: "Kaufmännisches Back Office", en: "Commercial Back Office" },
       org:   { de: "Familienbetrieb (Handwerk)", en: "Family craft business" },
       place: { de: "Aachen", en: "Aachen" },
